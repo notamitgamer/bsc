@@ -19,3 +19,6 @@ I am still completing **Semester 2**. This repository is a live documentation of
 - Check out my full project gallery on my [**Portfolio**](https://amit.is-a.dev/)
 - View my other repositories on [**GitHub**](https://github.com/notamitgamer)
 :::
+::: tip Notes
+Semester 3 circuit notes: [Half Adder](./notes/half_adder.md)
+:::
