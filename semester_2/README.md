@@ -1,10 +1,11 @@
-> [!TIP]
-> ## SEMESTER 2: ACTIVE CONTENT
+> [!NOTE]
+> ## SEMESTER 2: ARCHIVED CONTENT
 >
-> This folder contains all my current academic work, including practicals, assignments, and study materials for the BSc Computer Science program **(SEM-2)** at [**Acharya Prafulla Chandra College (APC)**](https://apccollege.ac.in/).
+> This folder contains all my completed academic work, including practicals, assignments, and study materials from my second semester in the BSc Computer Science program at [**Acharya Prafulla Chandra College (APC)**](https://apccollege.ac.in/)
 >
 > **Current Status:**
-> * **Actively Updated:** New code and materials are added following the college schedule.
+> * **Completed & Archived:** This semester has officially concluded. The files here serve as a reference archive and will no longer be actively updated.
+> * **Technologies Covered:** Primarily focused on **Cpp Programming**, **Data Structure** and **Python**.
 >
 > **Explore More:**
 > * See my other projects on my [**Portfolio**](https://amit.is-a.dev/)
