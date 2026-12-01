@@ -4,21 +4,13 @@ source: 'docs/semester_3/index.md'
 
 # Semester 3
 
-::: warning Semester Pending
-#### <b><u>This folder is currently empty</u></b>
+::: tip SEMESTER 3: ACTIVE CONTENT
+This folder contains all my current academic work, including practicals, assignments, and study materials for the BSc Computer Science program **(SEM-3)** at [**Acharya Prafulla Chandra College (APC)**](https://apccollege.ac.in/).
 
-I am still completing **Semester 2**. This repository is a live documentation of my progress through the BSc Computer Science program at [**Acharya Prafulla Chandra College (APC)**](https://apccollege.ac.in/).
-
-**Current Activity:**
-
-- See active work in [**Semester 2**](https://github.com/notamitgamer/bsc/tree/main/semester_2)
-- Real-time updates as the academic session progresses.
+**Current Status:**
+* **Actively Updated:** New code and materials are added following the college schedule.
 
 **Explore More:**
-
-- Check out my full project gallery on my [**Portfolio**](https://amit.is-a.dev/)
-- View my other repositories on [**GitHub**](https://github.com/notamitgamer)
-:::
-::: tip Notes
-Semester 3 circuit notes: [Half Adder](./notes/half_adder.md)
+* See my other projects on my [**Portfolio**](https://amit.is-a.dev/)
+* Follow my development journey on [**GitHub**](https://github.com/notamitgamer)
 :::
