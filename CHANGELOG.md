@@ -1,15 +1,45 @@
 # Changelog
 
-> Last build: December 01, 2026 at 11:52 UTC
+> Last build: December 01, 2026 at 11:55 UTC
 
 ## Latest Build
 
-- **Build ID** — `e8efba600c757fab590ac12bca10f554dc6c3a42`
+- **Build ID** — `89182281ec363caf90131b6bededf3e531ae335a`
 - **Triggered by** — [@notamitgamer](https://github.com/notamitgamer)
 - **Branch** — `main`
-- **Build time** — December 01, 2026 at 11:52 UTC
+- **Build time** — December 01, 2026 at 11:55 UTC
 
 ## Recent Commits
+
+### [`8918228`](https://github.com/notamitgamer/bsc/commit/89182281ec363caf90131b6bededf3e531ae335a) Update link to Semester 3 in documentation
+
+**Amit Dutta** committed on Dec 01, 2026 11:55 UTC · +1 / -1 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `docs/index.md` | Modified | +1 -1 |
+</details>
+
+
+---
+
+### [`b5f754f`](https://github.com/notamitgamer/bsc/commit/b5f754f90cbee80a58d4b33e195400a89b14d550) chore: update changelog [skip ci]
+
+**bot-for-notamitgamer[bot]** committed on Dec 01, 2026 11:53 UTC · +69 / -110 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `CHANGELOG.md` | Modified | +69 -110 |
+</details>
+
+
+---
 
 ### [`e8efba6`](https://github.com/notamitgamer/bsc/commit/e8efba600c757fab590ac12bca10f554dc6c3a42) Merge pull request #165 from notamitgamer/noir-pink-theme
 
@@ -118,52 +148,6 @@
 | File | Change | Lines |
 | --- | --- | --- |
 | `semester_3/README.md` | Modified | +7 -8 |
-</details>
-
-
----
-
-### [`9deb072`](https://github.com/notamitgamer/bsc/commit/9deb07293ca7c4a18bd1d4b6f8b1e23c4e27ee46) Change README from active to archived content
-
-**Amit Dutta** committed on Dec 01, 2026 11:40 UTC · +5 / -4 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `semester_2/README.md` | Modified | +5 -4 |
-</details>
-
-
----
-
-### [`2a46968`](https://github.com/notamitgamer/bsc/commit/2a46968ea6d30d02b661b683b5ad587f5551eff2) Restyle site with Noir Pink theme and publish notes folders
-
-**bot-for-notamitgamer[bot]** committed on Nov 30, 2026 15:17 UTC · +726 / -52 lines · 17 files changed
-
-<details>
-<summary>Show 17 changed files</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `build_tools.py` | Modified | +4 -4 |
-| `docs/.vitepress/config.mts` | Modified | +3 -6 |
-| `docs/.vitepress/theme/components/DocFooterExtra.vue` | Modified | -3 |
-| `docs/.vitepress/theme/index.ts` | Modified | +1 -1 |
-| `docs/.vitepress/theme/noir.css` | Added | +64 |
-| `docs/.vitepress/theme/style.css` | Modified | +1 -1 |
-| `docs/credits.md` | Modified | +2 -1 |
-| `docs/public/fonts/noto-mono-LICENSE.txt` | Added | +93 |
-| `docs/public/fonts/noto-mono-latin-ext.woff2` | Added | binary/no diff |
-| `docs/public/fonts/noto-mono-latin.woff2` | Added | binary/no diff |
-| `docs/semester_3/index.md` | Modified | +4 -1 |
-| `package-lock.json` | Modified | +1 -29 |
-| `package.json` | Modified | -1 |
-| `semester_3/notes/half-adder.svg` | Added | +507 |
-| `semester_3/notes/half_adder.md` | Added | +23 |
-| `utils/bsc_md/config.py` | Modified | +2 -1 |
-| `utils/bsc_md/pipeline.py` | Modified | +21 -4 |
 </details>
 
 
