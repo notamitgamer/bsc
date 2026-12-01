@@ -4,7 +4,8 @@ FILES_LIST  = "list.txt"
 BSC_ROOT    = "."
 DOCS_OUTPUT = "docs"
 
-ALGO_FOLDER_NAME = "algorithms"  # folder name that contains algorithm .md files
+MD_FOLDER_NAMES = ("algorithms", "notes")  # folders whose .md files are published
+IMAGE_EXTENSIONS = (".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif")
 
 # Directories excluded from index generation
 IGNORED_FOLDERS = {"stylesheets", "overrides", "assets", ".vitepress", "node_modules", "public"}

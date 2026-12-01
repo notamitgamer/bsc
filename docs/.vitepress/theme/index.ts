@@ -13,8 +13,8 @@ import DocFooterExtra from './components/DocFooterExtra.vue'
 import HomeFooterGate from './components/HomeFooterGate.vue'
 import RoadmapCards from './components/RoadmapCards.vue'
 import SemesterProgress from './components/SemesterProgress.vue'
-import '@catppuccin/vitepress/theme/mocha/peach.css'
 import './style.css'
+import './noir.css'
 
 export default {
   extends: DefaultTheme,

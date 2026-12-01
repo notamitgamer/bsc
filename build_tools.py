@@ -20,13 +20,13 @@ from datetime import datetime, timezone
 
 LIST_EXTENSIONS = ('.c', '.r', '.cpp', '.py')
 LIST_EXCLUDE = ('list.py', 'main.py', 'build_tools.py', 'utils', 'docs')
-LIST_ALGO_FOLDER_NAME = 'algorithms'
+LIST_MD_FOLDER_NAMES = ('algorithms', 'notes')
 
 
 def cmd_list(args):
     start_path = os.getcwd()
     output_file = args.output
-    print(f"Scanning for {', '.join(LIST_EXTENSIONS)} files and algorithm .md files in: {start_path}\n")
+    print(f"Scanning for {', '.join(LIST_EXTENSIONS)} files and algorithm and note .md files in: {start_path}\n")
     print("-" * 30)
 
     try:
@@ -34,7 +34,7 @@ def cmd_list(args):
         with open(output_file, 'w', encoding='utf-8') as f:
             for root, dirs, files in os.walk(start_path):
                 dirs[:] = [d for d in dirs if d not in LIST_EXCLUDE]
-                in_algo_folder = os.path.basename(root).lower() == LIST_ALGO_FOLDER_NAME
+                in_md_folder = os.path.basename(root).lower() in LIST_MD_FOLDER_NAMES
 
                 for file in files:
                     if file in LIST_EXCLUDE:
@@ -42,7 +42,7 @@ def cmd_list(args):
                     if file.lower().endswith(LIST_EXTENSIONS):
                         f.write(os.path.abspath(os.path.join(root, file)) + '\n')
                         count += 1
-                    elif in_algo_folder and file.lower().endswith('.md'):
+                    elif in_md_folder and file.lower().endswith('.md'):
                         f.write(os.path.abspath(os.path.join(root, file)) + '\n')
                         count += 1
 

@@ -1,0 +1,64 @@
+/* Noir Pink (dark) and GitHub Light (light), with Forgejo-style flat chrome. Matches git-mirror. */
+@font-face { font-family: "Noto Sans Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Noto Sans Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-mono-latin.woff2") format("woff2"); }
+
+:root {
+  --nb-bg: #ffffff; --nb-bg2: #f6f8fa; --nb-bg3: #eaeef2; --nb-bd: #d0d7de;
+  --nb-tx: #1f2328; --nb-mu: #59636e; --nb-ac: #0969da; --nb-on: #ffffff;
+  --nb-ok: #1a7f37; --nb-bad: #cf222e; --nb-warn: #9a6700; --nb-purple: #8250df;
+}
+.dark {
+  --nb-bg: #161616; --nb-bg2: #1e1e1e; --nb-bg3: #2e2e2e; --nb-bd: #484848;
+  --nb-tx: #eeeeee; --nb-mu: #b8b8b8; --nb-ac: #ff8fa3; --nb-on: #000000;
+  --nb-ok: #4fd1c5; --nb-bad: #ff6b6b; --nb-warn: #ff9ecf; --nb-purple: #ff9ecf;
+}
+
+:root, .dark {
+  --vp-c-bg: var(--nb-bg); --vp-c-bg-alt: var(--nb-bg2); --vp-c-bg-elv: var(--nb-bg2);
+  --vp-c-bg-soft: var(--nb-bg2); --vp-c-bg-mute: var(--nb-bg3);
+  --vp-c-text-1: var(--nb-tx); --vp-c-text-2: var(--nb-mu); --vp-c-text-3: var(--nb-mu);
+  --vp-c-border: var(--nb-bd); --vp-c-divider: var(--nb-bd); --vp-c-gutter: var(--nb-bd);
+
+  --vp-c-brand-1: var(--nb-ac); --vp-c-brand-2: var(--nb-ac); --vp-c-brand-3: var(--nb-ac);
+  --vp-c-brand-soft: color-mix(in srgb, var(--nb-ac) 15%, transparent);
+  --vp-c-default-1: var(--nb-bd); --vp-c-default-2: var(--nb-bg3); --vp-c-default-3: var(--nb-bg3);
+  --vp-c-default-soft: var(--nb-bg3);
+  --vp-c-green-1: var(--nb-ok); --vp-c-red-1: var(--nb-bad);
+  --vp-c-yellow-1: var(--nb-warn); --vp-c-purple-1: var(--nb-purple);
+
+  --vp-button-brand-bg: var(--nb-ac); --vp-button-brand-border: var(--nb-ac); --vp-button-brand-text: var(--nb-on);
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--nb-ac) 85%, var(--nb-tx));
+  --vp-button-brand-hover-border: var(--vp-button-brand-hover-bg); --vp-button-brand-hover-text: var(--nb-on);
+  --vp-button-brand-active-bg: var(--nb-ac); --vp-button-brand-active-text: var(--nb-on);
+
+  --vp-nav-bg-color: var(--nb-bg2); --vp-sidebar-bg-color: var(--nb-bg2);
+  --vp-code-block-bg: var(--nb-bg2); --vp-code-bg: var(--nb-bg3); --vp-code-color: var(--nb-tx);
+  --vp-home-hero-name-color: var(--nb-ac);
+  --vp-home-hero-image-background-image: none;
+  --banner-bg: var(--nb-ac);
+
+  --vp-font-family-base: "Noto Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  --vp-font-family-mono: "Noto Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+.dark .bsc-btn-primary, .dark .bsc-btn-primary:hover, .bsc-btn-primary, .bsc-btn-primary:hover { color: var(--nb-on) !important; }
+
+/* flat, bordered, 6px corners */
+.vp-doc div[class*="language-"], .vp-doc .custom-block, .VPDocFooter .pager-link,
+.bsc-btn, .why-card, .VPFeature, .bsc-file-icon, .bsc-cta-btn { border-radius: 6px !important; }
+.VPButton { border-radius: 6px !important; }
+.why-card:hover { transform: none; }
+.VPNavBar, .VPNavBar .content-body { background: var(--nb-bg2) !important; }
+.VPNavBar .divider-line { background: var(--nb-bd) !important; }
+.vp-doc { font-size: 14px; }
+.vp-doc h1 { font-size: 22px; } .vp-doc h2 { font-size: 18px; }
+
+/* folder and file lists as a repository-style table */
+.vp-doc .bsc-filelist ul { display: block; border: 1px solid var(--nb-bd); border-radius: 6px; overflow: hidden; }
+.vp-doc .bsc-filelist a { border: 0; border-radius: 0; background: transparent; padding: 8px 14px; }
+.vp-doc .bsc-filelist li + li a { border-top: 1px solid var(--nb-bd); }
+.vp-doc .bsc-filelist a:hover { background: var(--nb-bg2); }
+.vp-doc .bsc-filelist.is-folders a::before { background-color: var(--nb-ac); }
+
+/* tables, and circuit diagrams on a white card in both modes */
+.vp-doc img[src$=".svg"] { background: #ffffff; border: 1px solid var(--nb-bd); border-radius: 6px; padding: 16px; max-width: 100%; }

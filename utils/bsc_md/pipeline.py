@@ -1,13 +1,28 @@
 import os
+import shutil
 
 from .config import (
     FILES_LIST, BSC_ROOT, DOCS_OUTPUT,
-    ALGO_FOLDER_NAME, SUPPORTED_LANGS, PROTECTED_INDEX_FILES,
+    MD_FOLDER_NAMES, IMAGE_EXTENSIONS, SUPPORTED_LANGS, PROTECTED_INDEX_FILES,
 )
 from .formatting import derive_tags
 from .parsers import parse_c_style, parse_hash_style, parse_algo_md
 from .builders import build_md, build_algo_md
 from .indexing import create_folder_indexes
+
+
+def copy_images():
+    """Copy images kept in published folders next to their pages, so relative links work."""
+    for root, dirs, files in os.walk(BSC_ROOT):
+        dirs[:] = [d for d in dirs if d not in ('.git', 'node_modules', 'docs', 'utils')]
+        rel = os.path.relpath(root, BSC_ROOT)
+        if not any(part.lower() in MD_FOLDER_NAMES for part in rel.split(os.sep)):
+            continue
+        for name in files:
+            if name.lower().endswith(IMAGE_EXTENSIONS):
+                out_dir = os.path.join(DOCS_OUTPUT, rel)
+                os.makedirs(out_dir, exist_ok=True)
+                shutil.copy2(os.path.join(root, name), os.path.join(out_dir, name))
 
 
 def run():
@@ -20,11 +35,11 @@ def run():
         full_path = os.path.normpath(full_path)
         ext = os.path.splitext(full_path)[1].lower()
 
-        # Handle algorithm .md files
+        # Handle algorithm and note .md files
         if ext == '.md':
             parent_folder = os.path.basename(os.path.dirname(full_path))
-            if parent_folder.lower() != ALGO_FOLDER_NAME:
-                print(f"SKIP (non-algo .md): {full_path}")
+            if parent_folder.lower() not in MD_FOLDER_NAMES:
+                print(f"SKIP (not in a published .md folder): {full_path}")
                 skipped += 1
                 continue
 
@@ -115,6 +130,8 @@ def run():
 
         print(f"OK  {md_rel}")
         generated += 1
+
+    copy_images()
 
     print(f"\nDone - {generated} generated, {skipped} skipped.")
     print("Generating folder index pages...")

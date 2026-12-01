@@ -19,9 +19,6 @@
       <a href="https://github.com/notamitgamer" target="_blank" rel="noopener noreferrer">notamitgamer</a>
       <span class="sep">•</span>
       <a href="https://github.com/notamitgamer/bsc/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
-      <span class="sep">•</span>
-      Themed with
-      <a href="https://github.com/catppuccin/vitepress" target="_blank" rel="noopener noreferrer">Catppuccin</a>
     </p>
   </footer>
 </template>
