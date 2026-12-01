@@ -12,7 +12,7 @@ This folder contains all my completed academic work, including practicals, assig
 * **Technologies Covered:** Primarily focused on **Cpp Programming**, **Data Structure** and **Python**.
 
 **Explore More:**
-* See active work in [**Semester 2**](https://github.com/notamitgamer/bsc/tree/main/semester_3)
+* See active work in [**Semester 3**](https://github.com/notamitgamer/bsc/tree/main/semester_3)
 * See my other projects on my [**Portfolio**](https://amit.is-a.dev/)
 * Follow my development journey on [**GitHub**](https://github.com/notamitgamer)
 :::
