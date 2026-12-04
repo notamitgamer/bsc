@@ -1,15 +1,56 @@
 # Changelog
 
-> Last build: December 01, 2026 at 11:55 UTC
+> Last build: December 04, 2026 at 16:31 UTC
 
 ## Latest Build
 
-- **Build ID** — `89182281ec363caf90131b6bededf3e531ae335a`
+- **Build ID** — `80a963b8862282e6c3f7fb87eeef3779abf1d55c`
 - **Triggered by** — [@notamitgamer](https://github.com/notamitgamer)
 - **Branch** — `main`
-- **Build time** — December 01, 2026 at 11:55 UTC
+- **Build time** — December 04, 2026 at 16:31 UTC
 
 ## Recent Commits
+
+### [`80a963b`](https://github.com/notamitgamer/bsc/commit/80a963b8862282e6c3f7fb87eeef3779abf1d55c) Merge pull request #167 from notamitgamer/ui/noto-sans-font
+
+**Amit Dutta** committed on Dec 04, 2026 16:31 UTC
+
+
+---
+
+### [`e86b54e`](https://github.com/notamitgamer/bsc/commit/e86b54eccc2ffe5c827436821202419748225be4) docs: switch site font to Noto Sans (code stays Noto Sans Mono)
+
+**bot-for-notamitgamer[bot]** committed on Dec 04, 2026 16:30 UTC · +97 / -2 lines · 5 files changed
+
+<details>
+<summary>Show 5 changed files</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `docs/.vitepress/theme/noir.css` | Modified | +3 -1 |
+| `docs/credits.md` | Modified | +1 -1 |
+| `docs/public/fonts/noto-sans-LICENSE.txt` | Added | +93 |
+| `docs/public/fonts/noto-sans-latin-ext.woff2` | Added | binary/no diff |
+| `docs/public/fonts/noto-sans-latin.woff2` | Added | binary/no diff |
+</details>
+
+
+---
+
+### [`a0804f8`](https://github.com/notamitgamer/bsc/commit/a0804f8865b8f0ac1c22fe0d306c2ad6a43d6c97) chore: update changelog [skip ci]
+
+**bot-for-notamitgamer[bot]** committed on Dec 01, 2026 11:56 UTC · +33 / -49 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `CHANGELOG.md` | Modified | +33 -49 |
+</details>
+
+
+---
 
 ### [`8918228`](https://github.com/notamitgamer/bsc/commit/89182281ec363caf90131b6bededf3e531ae335a) Update link to Semester 3 in documentation
 
@@ -103,51 +144,6 @@
 | File | Change | Lines |
 | --- | --- | --- |
 | `docs/semester_1/index.md` | Modified | +2 -2 |
-</details>
-
-
----
-
-### [`ccc3e82`](https://github.com/notamitgamer/bsc/commit/ccc3e82524d9f557094be3352f447a908850ffdd) Update Semester 2 content from active to archived
-
-**Amit Dutta** committed on Dec 01, 2026 11:45 UTC · +6 / -3 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/semester_2/index.md` | Modified | +6 -3 |
-</details>
-
-
----
-
-### [`bafc348`](https://github.com/notamitgamer/bsc/commit/bafc3480d383ba16c75b02bb3fb9b0285d258a32) Update Semester 3 index with current status
-
-**Amit Dutta** committed on Dec 01, 2026 11:43 UTC · +6 / -14 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/semester_3/index.md` | Modified | +6 -14 |
-</details>
-
-
----
-
-### [`4f65c7f`](https://github.com/notamitgamer/bsc/commit/4f65c7f5296e131b6aa29a80c0364fe648bc101a) Update README for Semester 3 active content
-
-**Amit Dutta** committed on Dec 01, 2026 11:42 UTC · +7 / -8 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `semester_3/README.md` | Modified | +7 -8 |
 </details>
 
 
