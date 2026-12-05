@@ -274,8 +274,11 @@
   }
 
   .VPHero .actions .action .VPButton {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
+    line-height: 1.2;
   }
 }
 
