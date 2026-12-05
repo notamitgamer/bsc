@@ -1,15 +1,52 @@
 # Changelog
 
-> Last build: December 04, 2026 at 16:31 UTC
+> Last build: December 05, 2026 at 03:35 UTC
 
 ## Latest Build
 
-- **Build ID** — `80a963b8862282e6c3f7fb87eeef3779abf1d55c`
+- **Build ID** — `ce3105d0f7b9759ac92ea863225577d470c72730`
 - **Triggered by** — [@notamitgamer](https://github.com/notamitgamer)
 - **Branch** — `main`
-- **Build time** — December 04, 2026 at 16:31 UTC
+- **Build time** — December 05, 2026 at 03:35 UTC
 
 ## Recent Commits
+
+### [`ce3105d`](https://github.com/notamitgamer/bsc/commit/ce3105d0f7b9759ac92ea863225577d470c72730) Merge pull request #168 from notamitgamer/fix/hero-button-centering
+
+**Amit Dutta** committed on Dec 05, 2026 03:35 UTC
+
+
+---
+
+### [`5d437b3`](https://github.com/notamitgamer/bsc/commit/5d437b3bf077a9a0c8d51a8a3025183aee8f77f4) docs: vertically center hero buttons on mobile
+
+**bot-for-notamitgamer[bot]** committed on Dec 05, 2026 03:16 UTC · +4 / -1 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `docs/.vitepress/theme/style.css` | Modified | +4 -1 |
+</details>
+
+
+---
+
+### [`231ea81`](https://github.com/notamitgamer/bsc/commit/231ea811707a0b6d4cbe1840d2a242c0915619f1) chore: update changelog [skip ci]
+
+**bot-for-notamitgamer[bot]** committed on Dec 04, 2026 16:32 UTC · +41 / -45 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `CHANGELOG.md` | Modified | +41 -45 |
+</details>
+
+
+---
 
 ### [`80a963b`](https://github.com/notamitgamer/bsc/commit/80a963b8862282e6c3f7fb87eeef3779abf1d55c) Merge pull request #167 from notamitgamer/ui/noto-sans-font
 
@@ -99,51 +136,6 @@
 | File | Change | Lines |
 | --- | --- | --- |
 | `docs/.vitepress/config.mts` | Modified | +2 -2 |
-</details>
-
-
----
-
-### [`822124b`](https://github.com/notamitgamer/bsc/commit/822124b4736aaad92a3548a73bf7894e5e41a5cc) Update semester links and roadmap status
-
-**Amit Dutta** committed on Dec 01, 2026 11:48 UTC · +5 / -5 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/index.md` | Modified | +5 -5 |
-</details>
-
-
----
-
-### [`375917b`](https://github.com/notamitgamer/bsc/commit/375917bf78cf006da9cea76b4e1077a19bd7f84b) Update link to active work for Semester 3
-
-**Amit Dutta** committed on Dec 01, 2026 11:45 UTC · +1 / -1 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/semester_2/index.md` | Modified | +1 -1 |
-</details>
-
-
----
-
-### [`33ecc1d`](https://github.com/notamitgamer/bsc/commit/33ecc1d48b72493f6e09203ea0035e7ce226bf00) Update link to Semester 3 in index.md
-
-**Amit Dutta** committed on Dec 01, 2026 11:45 UTC · +2 / -2 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/semester_1/index.md` | Modified | +2 -2 |
 </details>
 
 
