@@ -5,10 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Logic Diagram Playground</title>
 <style>
+@font-face{font-family:'Noto Sans';font-weight:400;font-style:normal;font-display:swap;src:url(https://raw.cdn.amit.is-a.dev/dotfile_assets/licensed/noto-sans/noto-sans-400.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans';font-weight:700;font-style:normal;font-display:swap;src:url(https://raw.cdn.amit.is-a.dev/dotfile_assets/licensed/noto-sans/noto-sans-700.woff2) format('woff2')}
 :root{--bg:#0e0e10;--panel:#17171a;--line:#2b2b31;--ink:#fff;--mute:#8d8d96;--acc:#ff5fa8;--grid:rgba(255,255,255,.16)}
 :root[data-theme=light]{--bg:#fff;--panel:#f3f3f5;--line:#dcdce0;--ink:#000;--mute:#666;--grid:rgba(0,0,0,.16)}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--ink);font:13px/1.3 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
 #app{display:flex;flex-direction:column;height:100%;height:100dvh;width:100%}
 header{flex:none;display:flex;gap:6px;align-items:center;padding:6px 8px;background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
 header b{font-size:13px;margin-right:4px}
@@ -45,12 +47,13 @@ main.closed #pal{display:none}
 #stage{flex:1;position:relative;min-width:0;min-height:0;overflow:hidden}
 #palOpen{display:none;position:absolute;left:8px;top:8px;z-index:5}
 main.closed #palOpen{display:inline-grid}
-#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;color:var(--ink);user-select:none;-webkit-user-select:none;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;display:block;touch-action:none;color:var(--ink);user-select:none;-webkit-user-select:none;font-family:"Noto Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 #gp circle{fill:var(--grid)}
 .pd{fill:var(--acc);opacity:.75;stroke:none}
 .hd{fill:var(--bg);stroke:var(--acc);stroke-width:2;cursor:grab;pointer-events:all}
 .sb{fill:none;stroke:var(--acc);stroke-dasharray:4 3;stroke-width:1.2}
-.w.on .vis{stroke:var(--acc)}
+.w.on .vis,.w.hi .vis{stroke:var(--acc)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:12px;display:none;max-width:90vw;text-align:center}
 .ring{fill:none;stroke:var(--acc);stroke-width:2}
 .box{fill:rgba(255,95,168,.08);stroke:var(--acc);stroke-dasharray:4 3;stroke-width:1}
 .tmp{stroke:var(--acc);stroke-dasharray:5 4}
@@ -97,6 +100,7 @@ main.closed #palOpen{display:inline-grid}
     <button data-act="box" id="bBox"></button>
     <button data-act="grid" id="bGrid" class="on"></button>
     <button data-act="theme" id="bTheme"></button>
+    <button data-act="sim" id="bSim"></button>
     <span class="sep"></span>
     <select id="ex" title="Load an example"><option value="">Examples</option><option value="half">Half adder</option><option value="full">Full adder</option><option value="sr">SR latch (NAND)</option><option value="mux">2:1 multiplexer</option></select>
     <button data-act="save"></button>
@@ -134,6 +138,7 @@ main.closed #palOpen{display:inline-grid}
   </main>
 </div>
 <div id="pop"></div>
+<div id="toast"></div>
 <div id="dlg"><div class="card">
   <b>Label</b>
   <input id="dIn" autocomplete="off" spellcheck="false">
@@ -148,7 +153,7 @@ main.closed #palOpen{display:inline-grid}
 'use strict';
 const $=s=>document.querySelector(s);
 const G=10, NS='http://www.w3.org/2000/svg';
-const FONT='"Segoe UI",Roboto,Helvetica,Arial,sans-serif';
+const FONT="'Noto Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const snap=v=>Math.round(v/G)*G;
 const cv=$('#cv'), gW=$('#world'), gParts=$('#parts'), gWires=$('#wires'), gOver=$('#over'), gp=$('#gp'), gridRect=$('#gridRect');
@@ -410,6 +415,30 @@ function nearestOnRoute(pts,w){
 }
 function segHandle(pts){let best=-1,bl=0;for(let i=1;i<pts.length-2;i++){const l=Math.abs(pts[i+1][0]-pts[i][0])+Math.abs(pts[i+1][1]-pts[i][1]);if(l>bl){bl=l;best=i;}}return best;}
 
+/* ---------- simulation (tap Inputs to toggle 0/1) ---------- */
+let sim=false;const simVals=new Map();
+function simEval(){
+  const par={},find=k=>{if(par[k]===undefined)par[k]=k;while(par[k]!==k){par[k]=par[par[k]];k=par[k];}return k;};
+  S.wires.forEach(w=>{const a=find(w.a.p+':'+w.a.i),b=find(w.b.p+':'+w.b.i);par[a]=b;});
+  const nv=k=>simVals.get(find(k))||0;
+  let ch=false;const put=(k,v)=>{const r=find(k),o=simVals.get(r)||0;v=v?1:0;if(o!==v||!simVals.has(r)){simVals.set(r,v);if(o!==v)ch=true;}};
+  const F={and:a=>a.every(Boolean),or:a=>a.some(Boolean),xor:a=>a.reduce((s,x)=>s^x,0),nand:a=>!a.every(Boolean),nor:a=>!a.some(Boolean),xnor:a=>!a.reduce((s,x)=>s^x,0),not:a=>!a[0],buf:a=>a[0]};
+  for(let pass=0;pass<30;pass++){
+    ch=false;
+    for(const p of S.parts){
+      const t=p.type;
+      if(t==='inp')put(p.id+':0',p.val);
+      else if(t==='batt'){put(p.id+':0',1);put(p.id+':1',0);}
+      else if(t==='vcc')put(p.id+':0',1);
+      else if(t==='gnd')put(p.id+':0',0);
+      else if(F[t]){const n=(t==='not'||t==='buf')?1:(p.n===3?3:2);
+        put(p.id+':'+n,F[t]([...Array(n)].map((_,i)=>nv(p.id+':'+i))));}
+    }
+    if(!ch)break;
+  }
+  return {val:nv};
+}
+
 /* ---------- rendering ---------- */
 function partSVG(p,live){
   const d=D[p.type],{w,h}=dim(p),cx=w/2,cy=h/2,f=p.fx?-1:1,rot=p.rot||0;
@@ -425,16 +454,19 @@ function partSVG(p,live){
 function pmap(){const m={};S.parts.forEach(p=>m[p.id]=pinW(p));return m;}
 let raf=0;
 function render(){
+  const sq=sim?simEval():null;
   const fast=!!((drag&&drag.t==='move')||(pd&&pd.part));
   const pm=pmap(),routes=routesAll(pm,fast);LR=routes;
   gParts.setAttribute('stroke-width',S.sw);gWires.setAttribute('stroke-width',S.sw);
   gParts.innerHTML=S.parts.map(p=>partSVG(p,true)).join('');
-  gWires.innerHTML=routes.map(r=>`<g class="w${sel.has(r.w.id)?' on':''}" data-wire="${r.w.id}"><path d="${pathD(r.pts)}" stroke="transparent" stroke-width="14"/><path class="vis" d="${pathD(r.pts)}"${r.w.dash?' stroke-dasharray="6 5"':''}/></g>`).join('')+dotsSVG(pm,routes);
+  gWires.innerHTML=routes.map(r=>`<g class="w${sel.has(r.w.id)?' on':''}${sq&&sq.val(r.w.a.p+':'+r.w.a.i)?' hi':''}" data-wire="${r.w.id}"><path d="${pathD(r.pts)}" stroke="transparent" stroke-width="14"/><path class="vis" d="${pathD(r.pts)}"${r.w.dash?' stroke-dasharray="6 5"':''}/></g>`).join('')+dotsSVG(pm,routes);
   let o='';
   const used=new Set();S.wires.forEach(w=>{used.add(w.a.p+':'+w.a.i);used.add(w.b.p+':'+w.b.i);});
   S.parts.forEach(p=>{if(p.type==='jn')return;pm[p.id].forEach((q,i)=>{if(!used.has(p.id+':'+i))o+=`<circle class="pd" cx="${q.x}" cy="${q.y}" r="3"/>`;});});
   routes.forEach(r=>{if(sel.has(r.w.id)){const i=segHandle(r.pts);if(i>0){const a=r.pts[i],b=r.pts[i+1];
     o+=`<circle class="hd" data-handle="${r.w.id}" data-seg="${i}" cx="${(a[0]+b[0])/2}" cy="${(a[1]+b[1])/2}" r="6"/>`;}}});
+  if(sq)S.parts.forEach(p=>{if(p.type!=='inp'&&p.type!=='out')return;const v=sq.val(p.id+':0'),r=partRect(p),x=(r.x1+r.x2)/2,y=r.y1-16;
+    o+=`<g><rect x="${x-11}" y="${y-8}" width="22" height="16" rx="4" fill="${v?'var(--acc)':'var(--bg)'}" stroke="var(--acc)" stroke-width="1.5"/><text x="${x}" y="${y}" dy=".35em" text-anchor="middle" font-size="11" font-weight="700" fill="${v?'var(--bg)':'var(--acc)'}" stroke="none">${v}</text></g>`;});
   const pp=pend&&pm[pend.p]?.[pend.i];if(pp)o+=`<circle class="ring" cx="${pp.x}" cy="${pp.y}" r="9"/>`;
   if(drag&&drag.t==='wire'){const r=route(drag.from,{x:drag.w.x,y:drag.w.y,a:'h',j:true});
     o+=`<path class="tmp" d="${pathD(r.pts)}"/>`;
@@ -587,6 +619,7 @@ cv.addEventListener('pointerdown',e=>{
     drag={t:'wiretap',id,w,sx:e.clientX,sy:e.clientY};redraw();return;
   }
   const part=hitPart(w);
+  if(sim&&part&&part.type==='inp'){part.val=part.val?0:1;store();render();return;}
   const now=Date.now();
   if(part&&lastTap&&lastTap.id===part.id&&now-lastTap.t<400&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<10&&part.type!=='jn'){
     lastTap=null;drag={t:'none'};editLabel(part);return;
@@ -675,7 +708,7 @@ const isMob=()=>matchMedia('(max-width:720px)').matches;
 function setPal(open){mainEl.classList.toggle('closed',!open);}
 palBody.innerHTML=GROUPS.map(([g,ks])=>`<details class="grp" open><summary>${g}<em>${ks.length}</em></summary><div class="items">${ks.map(k=>{
   const d=D[k],dp={id:'x',type:k,x:0,y:0,rot:0,fx:false,n:2},{w,h}=dim(dp);
-  return `<div class="it" data-t="${k}" data-s="${esc((d.name+' '+k+' '+g+' '+(KW[k]||'')).toLowerCase())}"><svg viewBox="-12 -24 ${w+24} ${h+36}"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" font-family='${FONT}'>${partSVG(dp,false)}</g></svg><span>${d.name}</span></div>`;}).join('')}</div></details>`).join('')+'<div id="none">No parts match</div>';
+  return `<div class="it" data-t="${k}" data-s="${esc((d.name+' '+k+' '+g+' '+(KW[k]||'')).toLowerCase())}"><svg viewBox="-12 -24 ${w+24} ${h+36}"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" font-family="${FONT}">${partSVG(dp,false)}</g></svg><span>${d.name}</span></div>`;}).join('')}</div></details>`).join('')+'<div id="none">No parts match</div>';
 qIn.addEventListener('input',()=>{
   const q=qIn.value.trim().toLowerCase();let any=false;
   palBody.querySelectorAll('.grp').forEach(g=>{
@@ -703,27 +736,42 @@ window.addEventListener('pointercancel',()=>{if(pd){if(pd.part)goto(hi);pd=null;
 
 /* ---------- export ---------- */
 function themeInk(){return document.documentElement.dataset.theme==='light'?'#000000':'#ffffff';}
-function buildSVG(mode){
+function buildSVG(mode,fcss=''){
   if(!S.parts.length)return null;
   const pm=pmap(),routes=routesAll(pm,false);
   const content=S.parts.map(p=>partSVG(p,false)).join('')+routes.map(r=>`<path d="${pathD(r.pts)}"${r.w.dash?' stroke-dasharray="6 5"':''}/>`).join('')+dotsSVG(pm,routes);
   const tmp=document.createElementNS(NS,'svg');
   tmp.setAttribute('style','position:absolute;left:-9999px;top:0;width:10px;height:10px;visibility:hidden');
-  tmp.innerHTML=`<g font-family='${FONT}' font-size="14">${content}</g>`;
+  tmp.innerHTML=`<g font-family="${FONT}" font-size="14">${content}</g>`;
   document.body.appendChild(tmp);const bb=tmp.firstChild.getBBox();document.body.removeChild(tmp);
   const pad=12,x=Math.floor(bb.x-pad),y=Math.floor(bb.y-pad),W=Math.ceil(bb.width+2*pad),H=Math.ceil(bb.height+2*pad);
-  let ink,style='';
-  if(mode==='auto'){ink='currentColor';style='<style>svg{color:#000}@media (prefers-color-scheme:dark){svg{color:#fff}}</style>';}
+  let ink,css=fcss;
+  if(mode==='auto'){ink='currentColor';css+='svg{color:#000}@media (prefers-color-scheme:dark){svg{color:#fff}}';}
   else ink=mode==='white'?'#ffffff':mode==='black'?'#000000':themeInk();
-  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${W} ${H}" width="${W}" height="${H}" fill="none" stroke="currentColor" stroke-width="${S.sw}" stroke-linecap="round" stroke-linejoin="round" font-family='${FONT}' font-size="14">${style}${content}</svg>`;
+  const style=css?`<style>${css}</style>`:'';
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${W} ${H}" width="${W}" height="${H}" fill="none" stroke="currentColor" stroke-width="${S.sw}" stroke-linecap="round" stroke-linejoin="round" font-family="${FONT}" font-size="14">${style}${content}</svg>`;
   if(ink!=='currentColor')svg=svg.replace(/currentColor/g,ink);
   return {svg:'<?xml version="1.0" encoding="UTF-8"?>\n'+svg,W,H,name:mode==='auto'?'auto':ink==='#ffffff'?'white':'black'};
 }
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-function exportSVG(){const r=buildSVG($('#exCol').value);if(!r)return alert('Nothing to export yet.');download(`diagram-${r.name}.svg`,new Blob([r.svg],{type:'image/svg+xml'}));}
-function exportPNG(){
+const FONT_URL='https://raw.cdn.amit.is-a.dev/dotfile_assets/licensed/noto-sans/noto-sans-400.woff2';
+let fontCss=null,tt=0;
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>{t.style.display='none';},3500);}
+const fontsReady=()=>Promise.race([document.fonts?document.fonts.load("14px 'Noto Sans'").catch(()=>{}):0,new Promise(r=>setTimeout(r,1500))]);
+async function getFontCss(){
+  if(fontCss!==null)return fontCss;
+  try{
+    const r=await fetch(FONT_URL,{mode:'cors'});if(!r.ok)throw 0;
+    const u=new Uint8Array(await r.arrayBuffer());let s='';
+    for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));
+    fontCss=`@font-face{font-family:'Noto Sans';font-weight:400;font-style:normal;src:url(data:font/woff2;base64,${btoa(s)}) format('woff2')}`;
+    return fontCss;
+  }catch(e){toast('Could not embed Noto Sans (font not reachable); text uses a fallback font in the file.');return '';}
+}
+async function exportSVG(){await fontsReady();const r=buildSVG($('#exCol').value,await getFontCss());if(!r)return alert('Nothing to export yet.');download(`diagram-${r.name}.svg`,new Blob([r.svg],{type:'image/svg+xml'}));}
+async function exportPNG(){
   let m=$('#exCol').value;if(m==='auto')m='theme';
-  const r=buildSVG(m);if(!r)return alert('Nothing to export yet.');
+  await fontsReady();const r=buildSVG(m,await getFontCss());if(!r)return alert('Nothing to export yet.');
   const img=new Image(),k=3;
   img.onload=()=>{const c=document.createElement('canvas');c.width=r.W*k;c.height=r.H*k;const x=c.getContext('2d');x.scale(k,k);x.drawImage(img,0,0,r.W,r.H);c.toBlob(b=>download(`diagram-${r.name}.png`,b),'image/png');};
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(r.svg);
@@ -762,6 +810,7 @@ const IC={
  del:['Delete (Del)','M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6'],
  align:['Align / distribute selected parts','M4 3v18M8 6h12v4H8zM8 14h7v4H8z'],
  style:['Line style','M4 7h10M18 7h2M4 17h2M10 17h10M14 5v4M6 15v4'],
+ sim:['Simulate: tap Inputs to toggle 0/1','M7 4l13 8-13 8z'],
  zout:['Zoom out (-)','M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-5-5M8 11h6'],
  zin:['Zoom in (+)','M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-5-5M8 11h6M11 8v6'],
  fit:['Fit to screen (0)','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],
@@ -813,6 +862,7 @@ const acts={
   inputs:()=>{const ps=selParts().filter(p=>D[p.type].gate);if(!ps.length)return;ps.forEach(p=>p.n=p.n===3?2:3);cleanWires();commit();},
   label:()=>editLabel(selParts()[0]),dup,del,
   align:b=>popK==='align'?hidePop():showPop('align',b),style:b=>popK==='style'?hidePop():showPop('style',b),
+  sim:()=>{sim=!sim;$('#bSim').classList.toggle('on',sim);toast(sim?'Simulation on: tap an Input to toggle 0/1':'Simulation off');render();},
   zin:()=>zoomBtn(1.25),zout:()=>zoomBtn(1/1.25),fit,
   box:()=>{mode=mode==='box'?'pan':'box';$('#bBox').classList.toggle('on',mode==='box');},
   grid:()=>{gridOn=!gridOn;$('#bGrid').classList.toggle('on',gridOn);applyView();},
