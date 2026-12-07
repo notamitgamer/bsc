@@ -16,6 +16,9 @@ header .sep{width:1px;height:20px;background:var(--line);flex:none;margin:0 2px}
 button,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer;flex:none}
 button:hover,select:hover{border-color:var(--mute)}
 button:disabled{opacity:.35;cursor:default}
+button.ic{width:36px;height:34px;padding:0;display:inline-grid;place-items:center}
+button.ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+button.ic.wide{width:auto;padding:0 10px;display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600}
 button.on{border-color:var(--acc);color:var(--acc)}
 button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 main{flex:1;display:flex;min-height:0;min-width:0}
@@ -54,26 +57,26 @@ main{flex:1;display:flex;min-height:0;min-width:0}
 <div id="app">
   <header id="bar">
     <b>Logic Playground</b>
-    <button data-act="undo" id="bUndo">Undo</button>
-    <button data-act="redo" id="bRedo">Redo</button>
+    <button data-act="undo" id="bUndo"></button>
+    <button data-act="redo" id="bRedo"></button>
     <span class="sep"></span>
-    <button data-act="rot">Rotate</button>
-    <button data-act="flip">Flip</button>
-    <button data-act="inputs" title="Toggle 2/3 inputs on selected gates">2/3 in</button>
-    <button data-act="label">Label</button>
-    <button data-act="dup">Copy</button>
-    <button data-act="del">Delete</button>
+    <button data-act="rot"></button>
+    <button data-act="flip"></button>
+    <button data-act="inputs" title="Toggle 2/3 inputs on selected gates"></button>
+    <button data-act="label"></button>
+    <button data-act="dup"></button>
+    <button data-act="del"></button>
     <span class="sep"></span>
-    <button data-act="zout">−</button>
-    <button data-act="fit">Fit</button>
-    <button data-act="zin">+</button>
-    <button data-act="box" id="bBox" title="Drag on empty canvas to select (or hold Shift)">Select</button>
-    <button data-act="grid" id="bGrid" class="on">Grid</button>
-    <button data-act="theme" id="bTheme">Theme</button>
+    <button data-act="zout"></button>
+    <button data-act="fit"></button>
+    <button data-act="zin"></button>
+    <button data-act="box" id="bBox" title="Drag on empty canvas to select (or hold Shift)"></button>
+    <button data-act="grid" id="bGrid" class="on"></button>
+    <button data-act="theme" id="bTheme"></button>
     <span class="sep"></span>
-    <button data-act="save">Save</button>
-    <button data-act="load">Load</button>
-    <button data-act="clear">Clear</button>
+    <button data-act="save"></button>
+    <button data-act="load"></button>
+    <button data-act="clear"></button>
     <span class="sep"></span>
     <select id="exCol" title="Colour used in the exported file">
       <option value="theme">Match theme</option>
@@ -81,8 +84,8 @@ main{flex:1;display:flex;min-height:0;min-width:0}
       <option value="black">Black</option>
       <option value="auto">Auto (light/dark)</option>
     </select>
-    <button data-act="svg" class="pri">Export SVG</button>
-    <button data-act="png">PNG</button>
+    <button data-act="svg" class="pri"></button>
+    <button data-act="png"></button>
     <input type="file" id="file" accept="application/json,.json" hidden>
   </header>
   <main>
@@ -492,6 +495,37 @@ window.addEventListener('keydown',e=>{
   else if(k.startsWith('arrow')){const ps=selParts();if(!ps.length)return;e.preventDefault();
     const d={arrowleft:[-G,0],arrowright:[G,0],arrowup:[0,-G],arrowdown:[0,G]}[k];ps.forEach(p=>{p.x+=d[0];p.y+=d[1];});commit();}
 });
+
+
+/* ---------- toolbar icons ---------- */
+const IC={
+ undo:['Undo (Ctrl+Z)','M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3'],
+ redo:['Redo (Ctrl+Y)','M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3'],
+ rot:['Rotate (R)','M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6'],
+ flip:['Flip (F)','M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z'],
+ inputs:['Toggle 2/3 inputs on selected gates','M9 5h4a7 7 0 0 1 0 14H9zM2 8h7M2 12h7M2 16h7M20 12h2'],
+ label:['Edit label (double-tap a part)','M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01'],
+ dup:['Copy (Ctrl+D)','M9 9h11v11H9zM5 15H4V4h11v1'],
+ del:['Delete (Del)','M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6'],
+ zout:['Zoom out (-)','M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-5-5M8 11h6'],
+ zin:['Zoom in (+)','M11 11m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M21 21l-5-5M8 11h6M11 8v6'],
+ fit:['Fit to screen (0)','M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],
+ box:['Select mode: drag on empty canvas to select (or hold Shift)','M4 4h16v16H4z" stroke-dasharray="3 3'],
+ grid:['Toggle grid','M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01" stroke-width="3'],
+ theme:['Switch dark / light','M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M12 3a9 9 0 0 1 0 18z" fill="currentColor'],
+ save:['Save diagram (JSON)','M5 3h11l3 3v15H5zM8 3v5h7V3M8 21v-7h8v7'],
+ load:['Load diagram (JSON)','M12 15V3M7 8l5-5 5 5M4 20h16'],
+ clear:['Clear canvas','M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0-18 0M9 9l6 6M15 9l-6 6'],
+ svg:['Export SVG (no background)','M12 3v12M7 10l5 5 5-5M4 20h16'],
+ png:['Export PNG (transparent)','M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6']
+};
+document.querySelectorAll('#bar [data-act]').forEach(b=>{
+  const i=IC[b.dataset.act];if(!i)return;
+  b.classList.add('ic');b.title=i[0];b.setAttribute('aria-label',i[0]);
+  b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${i[1]}"/></svg>`+(b.dataset.act==='svg'?'<span>SVG</span>':b.dataset.act==='png'?'<span>PNG</span>':'');
+  if(b.dataset.act==='svg'||b.dataset.act==='png')b.classList.add('wide');
+});
+$('#exCol').title='Colour used in the exported file';
 
 /* ---------- boot ---------- */
 (function init(){
