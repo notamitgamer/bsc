@@ -64,6 +64,7 @@ const vitePressConfig = {
     nav: [
       { text: 'Terms', link: '/terms'},
       { text: 'Quick Start', link: '/quickstart'},
+      { text: 'Logic Playground', link: '/logic-playground.html', target: '_self' },
       { 
         text: 'Semesters', 
         items: [
