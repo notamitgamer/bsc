@@ -1,15 +1,45 @@
 # Changelog
 
-> Last build: December 05, 2026 at 03:35 UTC
+> Last build: December 14, 2026 at 07:56 UTC
 
 ## Latest Build
 
-- **Build ID** — `ce3105d0f7b9759ac92ea863225577d470c72730`
+- **Build ID** — `710ed817169319e3623a8dd066abcb4cae4f8e73`
 - **Triggered by** — [@notamitgamer](https://github.com/notamitgamer)
 - **Branch** — `main`
-- **Build time** — December 05, 2026 at 03:35 UTC
+- **Build time** — December 14, 2026 at 07:56 UTC
 
 ## Recent Commits
+
+### [`710ed81`](https://github.com/notamitgamer/bsc/commit/710ed817169319e3623a8dd066abcb4cae4f8e73) Update footer-line.svg with new SVG design
+
+**Amit Dutta** committed on Dec 14, 2026 07:56 UTC · +1 / -17 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `docs/public/footer-line.svg` | Modified | +1 -17 |
+</details>
+
+
+---
+
+### [`00a6bbc`](https://github.com/notamitgamer/bsc/commit/00a6bbcfd149ce4d4277245fb951a544ac644aed) chore: update changelog [skip ci]
+
+**bot-for-notamitgamer[bot]** committed on Dec 05, 2026 03:36 UTC · +40 / -48 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `CHANGELOG.md` | Modified | +40 -48 |
+</details>
+
+
+---
 
 ### [`ce3105d`](https://github.com/notamitgamer/bsc/commit/ce3105d0f7b9759ac92ea863225577d470c72730) Merge pull request #168 from notamitgamer/fix/hero-button-centering
 
@@ -114,28 +144,6 @@
 | File | Change | Lines |
 | --- | --- | --- |
 | `CHANGELOG.md` | Modified | +69 -110 |
-</details>
-
-
----
-
-### [`e8efba6`](https://github.com/notamitgamer/bsc/commit/e8efba600c757fab590ac12bca10f554dc6c3a42) Merge pull request #165 from notamitgamer/noir-pink-theme
-
-**Amit Dutta** committed on Dec 01, 2026 11:52 UTC
-
-
----
-
-### [`67b164c`](https://github.com/notamitgamer/bsc/commit/67b164c6ebbcfdc0da73fb2b52beac48474d3cf0) Update semester status in config.mts
-
-**Amit Dutta** committed on Dec 01, 2026 11:50 UTC · +2 / -2 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/.vitepress/config.mts` | Modified | +2 -2 |
 </details>
 
 
