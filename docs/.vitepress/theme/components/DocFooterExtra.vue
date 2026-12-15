@@ -1,7 +1,6 @@
 <template>
   <footer class="bsc-footer" :class="{ 'is-home': isHome }">
-    <!-- Catppuccin line art, tinted with the active theme via CSS mask -->
-    <div class="bsc-footer-art" aria-hidden="true"></div>
+    <center><img src="https://raw.cdn.amit.is-a.dev/assets/signature.svg"></center>
 
     <nav class="bsc-footer-links" aria-label="Footer">
       <a href="https://github.com/notamitgamer/bsc/issues/new/choose" target="_blank" rel="noopener noreferrer">Suggest an edit</a>
