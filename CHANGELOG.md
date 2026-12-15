@@ -1,15 +1,45 @@
 # Changelog
 
-> Last build: December 14, 2026 at 07:56 UTC
+> Last build: December 15, 2026 at 13:36 UTC
 
 ## Latest Build
 
-- **Build ID** — `710ed817169319e3623a8dd066abcb4cae4f8e73`
+- **Build ID** — `321e5cdf4306ae21c2d7d2438722af5c180588bd`
 - **Triggered by** — [@notamitgamer](https://github.com/notamitgamer)
 - **Branch** — `main`
-- **Build time** — December 14, 2026 at 07:56 UTC
+- **Build time** — December 15, 2026 at 13:36 UTC
 
 ## Recent Commits
+
+### [`321e5cd`](https://github.com/notamitgamer/bsc/commit/321e5cdf4306ae21c2d7d2438722af5c180588bd) fixed the signature
+
+**Amit Dutta** committed on Dec 15, 2026 13:36 UTC · +1 / -2 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `docs/.vitepress/theme/components/DocFooterExtra.vue` | Modified | +1 -2 |
+</details>
+
+
+---
+
+### [`df23d71`](https://github.com/notamitgamer/bsc/commit/df23d71862caeaf50c02d616647d629de5feaaf3) chore: update changelog [skip ci]
+
+**bot-for-notamitgamer[bot]** committed on Dec 14, 2026 07:57 UTC · +33 / -25 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `CHANGELOG.md` | Modified | +33 -25 |
+</details>
+
+
+---
 
 ### [`710ed81`](https://github.com/notamitgamer/bsc/commit/710ed817169319e3623a8dd066abcb4cae4f8e73) Update footer-line.svg with new SVG design
 
@@ -114,36 +144,6 @@
 | File | Change | Lines |
 | --- | --- | --- |
 | `CHANGELOG.md` | Modified | +33 -49 |
-</details>
-
-
----
-
-### [`8918228`](https://github.com/notamitgamer/bsc/commit/89182281ec363caf90131b6bededf3e531ae335a) Update link to Semester 3 in documentation
-
-**Amit Dutta** committed on Dec 01, 2026 11:55 UTC · +1 / -1 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/index.md` | Modified | +1 -1 |
-</details>
-
-
----
-
-### [`b5f754f`](https://github.com/notamitgamer/bsc/commit/b5f754f90cbee80a58d4b33e195400a89b14d550) chore: update changelog [skip ci]
-
-**bot-for-notamitgamer[bot]** committed on Dec 01, 2026 11:53 UTC · +69 / -110 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `CHANGELOG.md` | Modified | +69 -110 |
 </details>
 
 
