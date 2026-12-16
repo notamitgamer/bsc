@@ -14,7 +14,7 @@ import HomeFooterGate from './components/HomeFooterGate.vue'
 import RoadmapCards from './components/RoadmapCards.vue'
 import SemesterProgress from './components/SemesterProgress.vue'
 import './style.css'
-import './noir.css'
+import './render.css'
 
 export default {
   extends: DefaultTheme,

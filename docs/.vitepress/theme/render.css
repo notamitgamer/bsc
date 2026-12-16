@@ -1,0 +1,121 @@
+/* Render docs look: near-black canvas, hairline borders, square corners, light display type, purple accent, white primary buttons. */
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Noto Sans Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-mono-latin.woff2") format("woff2"); }
+
+:root {
+  --nb-bg: #ffffff; --nb-bg2: #f7f7f8; --nb-bg3: #ececef; --nb-bd: #dcdce1;
+  --nb-tx: #0c0c0d; --nb-mu: #5b5b66; --nb-ac: #4f00a8; --nb-on: #ffffff;
+  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #9a6700; --nb-purple: #4f00a8;
+  --nb-btn: #0c0c0d; --nb-btn-tx: #ffffff; --nb-callout: #f1e8ff;
+}
+.dark {
+  --nb-bg: #0b0b0c; --nb-bg2: #0f0f11; --nb-bg3: #1a1a1d; --nb-bd: #2a2a2f;
+  --nb-tx: #ffffff; --nb-mu: #a3a3ad; --nb-ac: #c9a4ff; --nb-on: #0b0b0c;
+  --nb-ok: #4fd1a5; --nb-bad: #ff6b6b; --nb-warn: #f5c451; --nb-purple: #c9a4ff;
+  --nb-btn: #ffffff; --nb-btn-tx: #0b0b0c; --nb-callout: #1e0042;
+}
+
+:root, .dark {
+  --vp-c-bg: var(--nb-bg); --vp-c-bg-alt: var(--nb-bg2); --vp-c-bg-elv: var(--nb-bg2);
+  --vp-c-bg-soft: var(--nb-bg2); --vp-c-bg-mute: var(--nb-bg3);
+  --vp-c-text-1: var(--nb-tx); --vp-c-text-2: var(--nb-mu); --vp-c-text-3: var(--nb-mu);
+  --vp-c-border: var(--nb-bd); --vp-c-divider: var(--nb-bd); --vp-c-gutter: var(--nb-bd);
+
+  --vp-c-brand-1: var(--nb-ac); --vp-c-brand-2: var(--nb-ac); --vp-c-brand-3: var(--nb-ac);
+  --vp-c-brand-soft: color-mix(in srgb, var(--nb-ac) 14%, transparent);
+  --vp-c-default-1: var(--nb-bd); --vp-c-default-2: var(--nb-bg3); --vp-c-default-3: var(--nb-bg3);
+  --vp-c-default-soft: var(--nb-bg3);
+  --vp-c-green-1: var(--nb-ok); --vp-c-red-1: var(--nb-bad);
+  --vp-c-yellow-1: var(--nb-warn); --vp-c-purple-1: var(--nb-purple);
+
+  /* Render's primary button is solid white (black in light mode) with dark text */
+  --vp-button-brand-bg: var(--nb-btn); --vp-button-brand-border: var(--nb-btn); --vp-button-brand-text: var(--nb-btn-tx);
+  --vp-button-brand-hover-bg: color-mix(in srgb, var(--nb-btn) 88%, var(--nb-bg));
+  --vp-button-brand-hover-border: var(--vp-button-brand-hover-bg); --vp-button-brand-hover-text: var(--nb-btn-tx);
+  --vp-button-brand-active-bg: var(--nb-btn); --vp-button-brand-active-text: var(--nb-btn-tx);
+  --vp-button-alt-bg: transparent; --vp-button-alt-border: var(--nb-tx); --vp-button-alt-text: var(--nb-tx);
+  --vp-button-alt-hover-bg: var(--nb-bg3); --vp-button-alt-hover-border: var(--nb-tx); --vp-button-alt-hover-text: var(--nb-tx);
+
+  --vp-nav-bg-color: var(--nb-bg); --vp-sidebar-bg-color: var(--nb-bg);
+  --vp-code-block-bg: var(--nb-bg2); --vp-code-bg: var(--nb-bg3); --vp-code-color: var(--nb-tx);
+  --vp-home-hero-name-color: var(--nb-tx);
+  --vp-home-hero-image-background-image: none;
+  --banner-bg: var(--nb-callout);
+
+  --vp-font-family-base: "Noto Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --vp-font-family-mono: "Noto Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* buttons: primary solid, secondary outlined, both square */
+.bsc-btn-primary, .bsc-btn-primary:hover, .dark .bsc-btn-primary, .dark .bsc-btn-primary:hover {
+  background: var(--nb-btn) !important; border-color: var(--nb-btn) !important; color: var(--nb-btn-tx) !important;
+}
+.bsc-btn:not(.bsc-btn-primary), .bsc-cta-btn:not(.bsc-cta-btn-brand) { background: transparent; border: 1px solid var(--nb-tx); color: var(--nb-tx); }
+.bsc-cta-btn-brand, .bsc-cta-btn-brand:hover { background: var(--nb-btn) !important; border-color: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; }
+.VPButton { font-weight: 400; }
+.VPButton.brand { color: var(--nb-btn-tx) !important; }
+
+/* hairline borders, no rounding anywhere */
+.vp-doc div[class*="language-"], .vp-doc .custom-block, .VPDocFooter .pager-link,
+.bsc-btn, .why-card, .VPFeature, .bsc-file-icon, .bsc-cta-btn, .bsc-pill, .VPButton,
+.vp-doc table, .vp-doc :not(pre) > code, .vp-doc img { border-radius: 0 !important; }
+.why-card:hover, .VPFeature:hover { transform: none; }
+.why-card, .VPFeature, .VPDocFooter .pager-link { background: transparent; border: 1px solid var(--nb-bd); }
+.why-card:hover, .VPFeature:hover, .VPDocFooter .pager-link:hover { border-color: var(--nb-tx); }
+
+/* chrome: flat bars separated by hairlines */
+.VPNavBar, .VPNavBar .content-body, .VPNavBar.has-sidebar .content { background: var(--nb-bg) !important; }
+.VPNavBar .divider-line, .VPNav .divider-line { background: var(--nb-bd) !important; }
+.VPNavBar .title { font-weight: 500; letter-spacing: -0.01em; }
+.VPSidebar { border-right: 1px solid var(--nb-bd); }
+.VPSidebarItem.level-0 > .item .text { font-weight: 500; text-transform: none; }
+.VPSidebarItem .link.is-active .text, .VPSidebarItem.is-active > .item .text { color: var(--nb-tx); font-weight: 500; }
+.VPSidebarItem .link.is-active { box-shadow: inset 2px 0 0 var(--nb-ac); }
+.VPLocalNav { background: var(--nb-bg) !important; border-bottom: 1px solid var(--nb-bd); }
+.VPNavBarSearch .DocSearch-Button, .VPNavBarAskAiButton { border-radius: 0 !important; border: 1px solid var(--nb-bd); background: transparent; }
+
+/* type: big light headings, comfortable body */
+.vp-doc { font-size: 16px; }
+.vp-doc h1 { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 300; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 1.2rem; }
+.vp-doc h2 { font-size: 1.6rem; font-weight: 400; letter-spacing: -0.02em; border-top: 1px solid var(--nb-bd); padding-top: 28px; margin-top: 44px; }
+.vp-doc h3 { font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; }
+.vp-doc p, .vp-doc li { line-height: 1.7; }
+.vp-doc a { color: var(--nb-tx); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; font-weight: 400; }
+.vp-doc a:hover { color: var(--nb-ac); }
+.vp-doc .header-anchor { text-decoration: none; }
+.VPHero .name { font-weight: 300; letter-spacing: -0.035em; }
+.VPHero .text { font-weight: 300; letter-spacing: -0.035em; }
+.VPHero .tagline { color: var(--nb-mu); }
+
+/* callouts: Render's purple info box with a lavender icon chip */
+.vp-doc .custom-block { background: var(--nb-callout); border: 1px solid var(--nb-ac); color: var(--nb-tx); }
+.vp-doc .custom-block.tip, .vp-doc .custom-block.info { --cb: var(--nb-ac); }
+.vp-doc .custom-block.warning { background: color-mix(in srgb, var(--nb-warn) 10%, var(--nb-bg)); border-color: var(--nb-warn); }
+.vp-doc .custom-block.danger { background: color-mix(in srgb, var(--nb-bad) 10%, var(--nb-bg)); border-color: var(--nb-bad); }
+.vp-doc .custom-block.details { background: var(--nb-bg2); border-color: var(--nb-bd); }
+.vp-doc .custom-block a { color: var(--nb-tx); }
+
+/* code and tables */
+.vp-doc div[class*="language-"] { border: 1px solid var(--nb-bd); background: var(--nb-bg2); }
+.vp-doc :not(pre) > code { background: var(--nb-bg3); color: var(--nb-tx); }
+.vp-doc table { border: 1px solid var(--nb-bd); }
+.vp-doc tr, .vp-doc th, .vp-doc td { background: transparent !important; border-color: var(--nb-bd); }
+.vp-doc th { font-weight: 500; }
+
+/* folder and file lists as a hairline table */
+.vp-doc .bsc-filelist ul { display: block; border: 1px solid var(--nb-bd); border-radius: 0; overflow: hidden; }
+.vp-doc .bsc-filelist a { border: 0; border-radius: 0; background: transparent; padding: 12px 16px; text-decoration: none; }
+.vp-doc .bsc-filelist li + li a { border-top: 1px solid var(--nb-bd); }
+.vp-doc .bsc-filelist a:hover { background: var(--nb-bg2); color: var(--nb-tx); }
+.vp-doc .bsc-filelist.is-folders a::before { background-color: var(--nb-ac); }
+
+/* circuit diagrams on a white card in both modes */
+.vp-doc img[src$=".svg"] { background: #ffffff; border: 1px solid var(--nb-bd); padding: 16px; max-width: 100%; }
+
+::selection { background: color-mix(in srgb, var(--nb-ac) 35%, transparent); }
+
+/* square off component-scoped shapes */
+.sem-progress, .sp-chip, .sp-seg, .copy-link-wrap button, .copy-link-wrap a, .copy-link-wrap > * { border-radius: 0 !important; }
+.sem-progress { background: transparent !important; }
