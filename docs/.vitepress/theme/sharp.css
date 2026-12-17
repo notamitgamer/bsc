@@ -250,11 +250,9 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 @media (min-width: 768px) { .VPNavBar .VPNavBarExtra { display: none !important; } }
 .dark .VPFeature .icon, .VPFeatures .VPFeature .box .icon, .why-icon { background: var(--nb-icon) !important; background-color: var(--nb-icon) !important; }
 
-/* ===== Signature: the logo's orange block, used as this site's own accent mark ===== */
+/* ===== Signature: the logo's orange, used as this site's own accent ===== */
 :root { --nb-sig: #fe640b; }
 .dark { --nb-sig: #fab387; }
-/* block after the hero title, same proportions as the logo's notch */
-.VPHero .text::after { content: ""; display: inline-block; width: .26em; height: .5em; margin-left: .18em; background: var(--nb-sig); vertical-align: baseline; }
 /* short orange tab on the divider above every section heading */
 .vp-doc h2 { position: relative; }
 .vp-doc h2::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 3px; background: var(--nb-sig); }
