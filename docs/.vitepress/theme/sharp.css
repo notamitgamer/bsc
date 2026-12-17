@@ -278,3 +278,46 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
   .VPNavBar .VPNavBarExtra .VPFlyout .button, .VPNavBar .VPNavBarExtra .button { width: 36px; height: 36px; padding: 0 !important; display: flex; align-items: center; justify-content: center; }
   .VPNavBar .sponsor-wrapper { margin-left: 8px !important; }
 }
+
+/* ===== 1. Search popup (Algolia DocSearch) and Ask AI side panel ===== */
+:root, .dark {
+  --docsearch-primary-color: var(--nb-ac);
+  --docsearch-text-color: var(--nb-tx);
+  --docsearch-muted-color: var(--nb-mu);
+  --docsearch-container-background: rgba(0, 0, 0, .55);
+  --docsearch-modal-background: var(--nb-bg);
+  --docsearch-modal-shadow: none;
+  --docsearch-searchbox-background: var(--nb-bg);
+  --docsearch-searchbox-focus-background: var(--nb-bg);
+  --docsearch-searchbox-shadow: none;
+  --docsearch-hit-background: var(--nb-bg);
+  --docsearch-hit-color: var(--nb-tx);
+  --docsearch-hit-shadow: none;
+  --docsearch-hit-active-color: var(--nb-ac);
+  --docsearch-highlight-color: var(--nb-ac);
+  --docsearch-footer-background: var(--nb-bg2);
+  --docsearch-footer-shadow: none;
+  --docsearch-key-gradient: var(--nb-bg3);
+  --docsearch-key-shadow: none;
+}
+.DocSearch-Modal, .DocSearch-Sidepanel, .DocSearch-SearchBar, .DocSearch-Form, .DocSearch-Footer,
+.DocSearch-Hit a, .DocSearch-Hit-source, .DocSearch-Commands-Key, .DocSearch-Escape-Key, .DocSearch-Button,
+.DocSearch-Sidepanel-Prompt, .DocSearch-Sidepanel-Prompt--textarea, .DocSearch-Sidepanel-Prompt--submit { border-radius: 0 !important; }
+.DocSearch-Modal { border: 1px solid var(--nb-bd); box-shadow: 0 24px 60px rgba(0, 0, 0, .35) !important; }
+.DocSearch-SearchBar { border-bottom: 1px solid var(--nb-bd); padding: 0; }
+.DocSearch-Form { border: 0; height: 56px; box-shadow: none !important; }
+.DocSearch-Input { font-size: 16px; color: var(--nb-tx); }
+.DocSearch-Input::placeholder { color: var(--nb-mu); }
+.DocSearch-Hit-source { background: var(--nb-bg); color: var(--nb-mu); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-top: 1px solid var(--nb-bd); padding: 10px 12px; }
+.DocSearch-Hit a { background: transparent; border: 1px solid transparent; box-shadow: none; }
+.DocSearch-Hit[aria-selected="true"] a { background: var(--nb-callout); border-color: var(--nb-ac); }
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-title, .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-path { color: var(--nb-ac); }
+.DocSearch-Hit-action-button:hover { background: transparent; }
+.DocSearch-Footer { border-top: 1px solid var(--nb-bd); }
+.DocSearch-Commands-Key, .DocSearch-Escape-Key { border: 1px solid var(--nb-bd); box-shadow: none; }
+.DocSearch-Sidepanel { border-left: 1px solid var(--nb-bd); background: var(--nb-bg); box-shadow: none !important; }
+.DocSearch-Sidepanel-Header { border-bottom: 1px solid var(--nb-bd); }
+.DocSearch-Sidepanel-Prompt--textarea { border: 1px solid var(--nb-bd); background: transparent; color: var(--nb-tx); }
+.DocSearch-Sidepanel-Prompt--textarea:focus { border-color: var(--nb-ac); outline: 0; }
+.DocSearch-Sidepanel-Prompt--submit { background: var(--nb-btn); color: var(--nb-btn-tx); }
+@media (max-width: 640px) { .DocSearch-Modal { border-left: 0; border-right: 0; } }
