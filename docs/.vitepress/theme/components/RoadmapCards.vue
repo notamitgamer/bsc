@@ -39,7 +39,7 @@ const years = computed(() => {
           <h3>Semester {{ s.sem }}</h3>
           <span class="rm-chip">
             <span v-if="s.status === 'active'" class="rm-dot"></span>
-            <template v-else-if="s.status === 'archived'">&#10003;&nbsp;</template>
+            <svg v-else-if="s.status === 'archived'" class="rm-ico" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
             {{ labels[s.status] || s.status }}
           </span>
         </div>

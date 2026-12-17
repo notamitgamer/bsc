@@ -37,7 +37,7 @@ Rscript file.r
 ## 4. Print or Save
 
 - Click `View as Raw`
-- Use browser → Print → Save as PDF
+- Use the browser's Print option, then Save as PDF
 
 ## 5. Learn Properly
 

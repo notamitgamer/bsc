@@ -264,3 +264,17 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 .VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { box-shadow: inset 3px 0 0 var(--nb-sig) !important; }
 .vp-doc a:hover { text-decoration-color: var(--nb-sig); }
 .VPFeature:hover, .why-card:hover { box-shadow: inset 0 -3px 0 var(--nb-sig) !important; }
+
+/* inline SVG icons that replace former text glyphs (tick, arrow) */
+.rm-chip { display: inline-flex; align-items: center; gap: 5px; }
+.rm-chip .rm-ico { flex: none; }
+.bsc-sidebar-tags-more { display: inline-flex; align-items: center; gap: 6px; }
+.bsc-sidebar-tags-more .more-ico { flex: none; }
+
+/* desktop "..." overflow button: square, with equal space either side */
+@media (min-width: 768px) {
+  .VPNavBar .VPNavBarSearch { margin: 0 8px 0 auto !important; }
+  .VPNavBar .VPNavBarExtra { margin: 0 !important; padding: 0 !important; }
+  .VPNavBar .VPNavBarExtra .VPFlyout .button, .VPNavBar .VPNavBarExtra .button { width: 36px; height: 36px; padding: 0 !important; display: flex; align-items: center; justify-content: center; }
+  .VPNavBar .sponsor-wrapper { margin-left: 8px !important; }
+}
