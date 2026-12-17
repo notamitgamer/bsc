@@ -321,3 +321,22 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 .DocSearch-Sidepanel-Prompt--textarea:focus { border-color: var(--nb-ac); outline: 0; }
 .DocSearch-Sidepanel-Prompt--submit { background: var(--nb-btn); color: var(--nb-btn-tx); }
 @media (max-width: 640px) { .DocSearch-Modal { border-left: 0; border-right: 0; } }
+
+/* ===== 2. Code blocks: header strip with language label + always-visible copy button ===== */
+.vp-doc div[class*="language-"] { padding-top: 32px; margin: 20px 0; }
+.vp-doc div[class*="language-"]::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 32px; background: var(--nb-bg3); border-bottom: 1px solid var(--nb-bd); z-index: 1; }
+.vp-doc div[class*="language-"] > span.lang { top: 0; right: auto; left: 0; height: 32px; display: flex; align-items: center; padding: 0 14px; z-index: 3; opacity: 1 !important; font-family: var(--vp-font-family-mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--nb-mu); transition: none; background: transparent !important; border-radius: 0 !important; }
+.vp-doc div[class*="language-"] > button.copy { top: 0; right: 0; width: 32px; height: 32px; margin: 0; border: 0; border-left: 1px solid var(--nb-bd); border-radius: 0; background-color: transparent; background-size: 16px; background-position: center; z-index: 4; opacity: 1 !important; display: block; }
+.vp-doc div[class*="language-"] > button.copy:hover { background-color: var(--nb-bg2); }
+.vp-doc div[class*="language-"] > button.copy:focus-visible { outline: 2px solid var(--nb-ac); outline-offset: -2px; }
+.vp-doc div[class*="language-"] > button.copy.copied { background-color: var(--nb-callout); }
+.vp-doc div[class*="language-"] > button.copy.copied::before { display: none; }
+.vp-doc div[class*="language-"] .line-numbers-wrapper { top: 32px; padding-top: 14px; line-height: var(--vp-code-line-height); }
+.vp-doc div[class*="language-"] pre { margin: 0; padding: 14px 0; }
+@media (max-width: 640px) {
+  .vp-doc div[class*="language-"] { margin: 16px -24px; border-left: 0; border-right: 0; }
+  .vp-doc { --vp-code-line-height: 1.6; }
+  .vp-doc [class*="language-"] code { font-size: 13px; }
+  .vp-doc div[class*="language-"].line-numbers-mode { padding-left: 40px; }
+  .vp-doc [class*="language-"] .line-numbers-wrapper { width: 40px; font-size: 13px; }
+}
