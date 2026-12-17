@@ -206,21 +206,25 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
   :root { --vp-nav-height: 60px; --vp-sidebar-width: 280px; }
   .VPNavBar .wrapper { padding: 0 !important; }
   .VPNavBar .container, .VPNavBar.has-sidebar .container { display: flex !important; align-items: center; max-width: none !important; padding: 0 24px !important; height: 60px; }
-  .VPNavBar .content, .VPNavBar .content-body, .VPNavBar .VPNavBarSearch, .VPNavBar.has-sidebar .content { display: contents !important; padding: 0 !important; }
-  .VPNavBar .container > .title, .VPNavBar.has-sidebar .container > .title { order: 1; position: static !important; width: auto !important; padding: 0 24px 0 0 !important; height: 60px; border: 0 !important; background: transparent !important; }
-  .VPNavBar .VPNavBarMenu { order: 2; display: flex !important; }
-  .VPNavBar .VPNavBarSearchButton { order: 3; flex: 0 1 400px; margin: 0 8px 0 auto; height: 36px; display: flex !important; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
+  /* keep .content / .content-body as real boxes: VitePress measures them to decide which links fit */
+  .VPNavBar .content, .VPNavBar.has-sidebar .content { display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; padding: 0 !important; }
+  .VPNavBar .content-body { display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; height: 60px; }
+  .VPNavBar .container > .title, .VPNavBar.has-sidebar .container > .title { position: static !important; width: auto !important; padding: 0 24px 0 0 !important; height: 60px; border: 0 !important; background: transparent !important; }
+  .VPNavBar .VPNavBarMenu { order: 1; flex: 0 1 auto !important; justify-content: flex-start !important; }
+  .VPNavBar .VPNavBarSearch { order: 2; display: flex !important; align-items: center; gap: 8px; margin: 0 auto; padding: 0 !important; }
+  .VPNavBar .VPNavBarSearchButton { flex: 0 1 280px; width: 280px; height: 36px; display: flex !important; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
   .VPNavBar .VPNavBarSearchButton .text { display: inline !important; font-size: 14px; color: var(--nb-mu); }
   .VPNavBar .VPNavBarSearchButton .keys { display: none !important; }
-  .VPNavBar .VPNavBarAskAiButton { order: 4; height: 36px; width: auto; display: flex !important; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-tx); }
+  .VPNavBar .VPNavBarAskAiButton { height: 36px; width: auto; display: flex !important; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-tx); }
   .VPNavBar .VPNavBarAskAiButton::after { content: "Ask AI"; font-size: 14px; }
-  .VPNavBar .VPNavBarAppearance { order: 5; margin-left: auto; display: flex !important; }
-  .VPNavBar .VPNavBarSocialLinks { order: 6; display: flex !important; }
-  .VPNavBar .sponsor-wrapper { order: 7; margin-left: 12px; display: flex; align-items: center; }
+  .VPNavBar .VPNavBarAppearance { order: 3; display: flex !important; }
+  .VPNavBar .VPNavBarSocialLinks { order: 4; display: flex !important; }
+  .VPNavBar .VPNavBarExtra { order: 5; display: flex !important; }
+  .VPNavBar .sponsor-wrapper { order: 6; margin-left: 12px; display: flex; align-items: center; }
   .sponsor-wrapper svg { display: none !important; }
   .sponsor-wrapper .sponsor-button { background: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; border: 1px solid var(--nb-btn) !important; border-radius: 0 !important; box-shadow: none !important; padding: 7px 12px !important; font-size: 14px; font-weight: 500; }
   .sponsor-wrapper .sponsor-button span { color: inherit !important; }
-  .VPNavBar .VPNavBarMenuLink, .VPNavBar .VPNavBarMenuGroup .button { font-size: 14px; font-weight: 500; color: var(--nb-tx) !important; padding: 0 12px; }
+  .VPNavBar .VPNavMenuLink, .VPNavBar .VPNavMenuGroup .button { font-size: 14px; font-weight: 500; color: var(--nb-tx) !important; padding: 0 12px; }
   .VPNavBar .VPNavBarHamburger { display: none !important; }
   .VPNavBar .divider-line { background: var(--nb-bd) !important; }
 }
@@ -247,7 +251,6 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 }
 .VPHero .VPButton.brand { background: var(--nb-btn) !important; }
 
-@media (min-width: 768px) { .VPNavBar .VPNavBarExtra { display: none !important; } }
 .dark .VPFeature .icon, .VPFeatures .VPFeature .box .icon, .why-icon { background: var(--nb-icon) !important; background-color: var(--nb-icon) !important; }
 
 /* ===== Signature: the logo's orange, used as this site's own accent ===== */
