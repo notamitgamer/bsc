@@ -60,10 +60,10 @@ const acceptTerms = () => {
 .terms-banner {
   pointer-events: auto;
   width: 100%;
-  background-color: color-mix(in srgb, var(--banner-bg) 96%, transparent);
-  color: var(--vp-c-bg);
-  padding: 10px 20px calc(10px + env(safe-area-inset-bottom)) 20px;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  background: var(--nb-bg2, var(--vp-c-bg-alt));
+  color: var(--vp-c-text-1);
+  border-top: 1px solid var(--vp-c-divider);
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom)) 16px;
   font-family: var(--vp-font-family-base);
   display: flex;
   align-items: center;
@@ -74,23 +74,23 @@ const acceptTerms = () => {
 
 .banner-text {
   margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-  opacity: 0.95;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
   flex: 1;
 }
 
 .banner-link {
-  color: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
   text-decoration: underline;
-  font-weight: 700;
+  text-underline-offset: 3px;
+  font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
 .banner-link:hover {
-  opacity: 0.8;
+  color: var(--vp-c-brand-1);
 }
 
 .banner-actions {
@@ -98,34 +98,22 @@ const acceptTerms = () => {
 }
 
 .banner-btn {
-  background-color: var(--vp-c-bg);
-  color: var(--vp-c-brand-1);
-  padding: 6px 16px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 700;
-  border: none;
+  background-color: var(--nb-btn, #fff);
+  color: var(--nb-btn-tx, #000);
+  padding: 8px 20px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid var(--nb-btn, #fff);
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.1s ease, background-color 0.2s ease;
-}
-
-.banner-btn:hover {
-  transform: scale(1.02);
 }
 
 @media (max-width: 640px) {
   .terms-banner {
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)) 16px;
-  }
-
-  .banner-text {
-    font-size: 12.5px;
-  }
-
-  .banner-btn {
-    padding: 7px 14px;
-    font-size: 12.5px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
   }
 }
 

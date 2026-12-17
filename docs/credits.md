@@ -11,6 +11,7 @@ title: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="
 * **[GitHub](https://github.com/) & [GitHub Pages](https://pages.github.com/)** — for hosting the repo (code + markdown) and serving the site itself.
 * **[VitePress](https://vitepress.dev/)** — for turning a pile of markdown and code into an actual searchable, readable site.
 * **[Catppuccin](https://github.com/catppuccin)** — for the footer line art, MIT licensed. Copyright © 2021 Catppuccin.
+* **[Render documentation](https://render.com/docs)** — the layout of this site (header with search and Ask AI, flat sidebar, square-cornered boxed sections, large light headings) is inspired by Render's docs. No code, text, icons or images were taken from Render; the styling is written from scratch, with its own indigo accent and the orange block taken from this site's logo.
 * **[Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans)** — the site font, and **[Noto Sans Mono](https://fonts.google.com/noto/specimen/Noto+Sans+Mono)** for code, both under the SIL Open Font License.
 * **[Algolia DocSearch](https://docsearch.algolia.com/)** — for the instant search that makes finding a program actually painless.
 
