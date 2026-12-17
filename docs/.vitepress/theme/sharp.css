@@ -1,4 +1,4 @@
-/* Render docs look: near-black canvas, hairline borders, square corners, light display type, purple accent, white primary buttons. */
+/* Sharp docs theme: near-black canvas, hairline borders, square corners, light display type, indigo accent, solid primary buttons. */
 @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-sans-latin.woff2") format("woff2"); }
 @font-face { font-family: "Noto Sans Mono"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/fonts/noto-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
@@ -6,15 +6,15 @@
 
 :root {
   --nb-bg: #ffffff; --nb-bg2: #f7f7f8; --nb-bg3: #ececef; --nb-bd: #dcdce1;
-  --nb-tx: #0c0c0d; --nb-mu: #5b5b66; --nb-ac: #4f00a8; --nb-on: #ffffff;
-  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #9a6700; --nb-purple: #4f00a8;
-  --nb-btn: #0c0c0d; --nb-btn-tx: #ffffff; --nb-callout: #f1e8ff;
+  --nb-tx: #0c0c0d; --nb-mu: #5b5b66; --nb-ac: #2f3fb8; --nb-on: #ffffff;
+  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #9a6700; --nb-purple: #2f3fb8;
+  --nb-btn: #0c0c0d; --nb-btn-tx: #ffffff; --nb-callout: #eaedff;
 }
 .dark {
   --nb-bg: #0b0b0c; --nb-bg2: #0f0f11; --nb-bg3: #1a1a1d; --nb-bd: #2a2a2f;
-  --nb-tx: #ffffff; --nb-mu: #a3a3ad; --nb-ac: #c9a4ff; --nb-on: #0b0b0c;
-  --nb-ok: #4fd1a5; --nb-bad: #ff6b6b; --nb-warn: #f5c451; --nb-purple: #c9a4ff;
-  --nb-btn: #ffffff; --nb-btn-tx: #0b0b0c; --nb-callout: #1e0042;
+  --nb-tx: #ffffff; --nb-mu: #a3a3ad; --nb-ac: #a9b6ff; --nb-on: #0b0b0c;
+  --nb-ok: #4fd1a5; --nb-bad: #ff6b6b; --nb-warn: #f5c451; --nb-purple: #a9b6ff;
+  --nb-btn: #ffffff; --nb-btn-tx: #0b0b0c; --nb-callout: #0f1538;
 }
 
 :root, .dark {
@@ -30,7 +30,7 @@
   --vp-c-green-1: var(--nb-ok); --vp-c-red-1: var(--nb-bad);
   --vp-c-yellow-1: var(--nb-warn); --vp-c-purple-1: var(--nb-purple);
 
-  /* Render's primary button is solid white (black in light mode) with dark text */
+  /* primary button is solid white (black in light mode) with dark text */
   --vp-button-brand-bg: var(--nb-btn); --vp-button-brand-border: var(--nb-btn); --vp-button-brand-text: var(--nb-btn-tx);
   --vp-button-brand-hover-bg: color-mix(in srgb, var(--nb-btn) 88%, var(--nb-bg));
   --vp-button-brand-hover-border: var(--vp-button-brand-hover-bg); --vp-button-brand-hover-text: var(--nb-btn-tx);
@@ -89,7 +89,7 @@
 .VPHero .text { font-weight: 300; letter-spacing: -0.035em; }
 .VPHero .tagline { color: var(--nb-mu); }
 
-/* callouts: Render's purple info box with a lavender icon chip */
+/* callouts: tinted info box with accent border */
 .vp-doc .custom-block { background: var(--nb-callout); border: 1px solid var(--nb-ac); color: var(--nb-tx); }
 .vp-doc .custom-block.tip, .vp-doc .custom-block.info { --cb: var(--nb-ac); }
 .vp-doc .custom-block.warning { background: color-mix(in srgb, var(--nb-warn) 10%, var(--nb-bg)); border-color: var(--nb-warn); }
@@ -120,7 +120,7 @@
 .sem-progress, .sp-chip, .sp-seg, .copy-link-wrap button, .copy-link-wrap a, .copy-link-wrap > * { border-radius: 0 !important; }
 .sem-progress { background: transparent !important; }
 
-/* ===== Render-style header (mobile): [logo  Name ........ button] / [menu | Search ... | Ask] ===== */
+/* ===== Header (mobile): [logo  Name ........ button] / [menu | Search ... | Ask] ===== */
 @media (max-width: 767px) {
   :root { --vp-nav-height: 113px; }
   .VPNavBar .wrapper { padding: 0 !important; }
@@ -142,7 +142,7 @@
   .VPNavBar .VPNavBarAppearance, .VPNavBar .VPNavBarSocialLinks, .VPNavBar .VPNavBarMenu, .VPNavBar .VPNavBarTranslations, .VPNavBar .VPNavBarExtra { display: none !important; }
 }
 
-/* ===== Render-style home: left aligned heading, auto-width buttons with chevron, boxed sections ===== */
+/* ===== Home: left aligned heading, auto-width buttons with chevron, boxed sections ===== */
 .VPHome .VPHero { margin-top: 0 !important; padding: 48px 24px 32px !important; }
 .VPHero .container { max-width: 1152px; }
 .VPHero .main { text-align: left; max-width: none; align-items: flex-start; }
@@ -162,7 +162,7 @@
 .VPFeatures .item { width: auto !important; padding: 0 !important; background: var(--nb-bg); }
 .VPFeature { border: 0 !important; background: transparent !important; height: 100%; padding: 28px 24px !important; }
 .VPFeature .box { display: grid; grid-template-columns: 56px 1fr; column-gap: 20px; align-items: start; padding: 0 !important; }
-.VPFeature .icon { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; border-radius: 0; background: #4f00a8; color: #fff; display: flex; align-items: center; justify-content: center; }
+.VPFeature .icon { grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; border-radius: 0; background: #2f3fb8; color: #fff; display: flex; align-items: center; justify-content: center; }
 .VPFeature .title { margin: 0; font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
 .VPFeature .details { margin-top: 6px; color: var(--nb-mu); font-size: 15px; line-height: 1.55; }
 .VPFeature .link-text { display: none; }
@@ -170,7 +170,7 @@
 /* "Why this archive" as one hairline-divided box */
 .why-grid { display: grid; gap: 1px !important; background: var(--nb-bd); border: 1px solid var(--nb-bd); }
 .why-card { background: var(--nb-bg) !important; border: 0 !important; }
-.why-icon { width: 48px; height: 48px; border-radius: 0 !important; background: #4f00a8 !important; color: #fff !important; display: flex; align-items: center; justify-content: center; }
+.why-icon { width: 48px; height: 48px; border-radius: 0 !important; background: #2f3fb8 !important; color: #fff !important; display: flex; align-items: center; justify-content: center; }
 .why-title { font-weight: 400; letter-spacing: -0.02em; }
 
 .rm-card, .rm-chip, .rm-tag, .rm-year, .rm-dot { border-radius: 0 !important; }
@@ -179,7 +179,7 @@ footer.simple-footer { display: flex; justify-content: space-between; flex-wrap:
 footer.simple-footer p { margin: 0; }
 footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underline; text-underline-offset: 3px; font-weight: 400; }
 
-/* hero: undo centered/stacked defaults from style.css, match Render's inline auto-width buttons */
+/* hero: undo centered/stacked defaults from style.css, inline auto-width buttons */
 .VPHero .heading, .VPHero .name, .VPHero .text, .VPHero .tagline { text-align: left !important; margin-left: 0 !important; margin-right: 0 !important; }
 .VPHero .heading { align-items: flex-start; }
 .VPHero .actions, .VPHero .bsc-pills { justify-content: flex-start !important; }
@@ -190,16 +190,16 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 }
 .VPHero .actions .action:nth-child(3) .VPButton.alt { background: transparent; border-color: var(--nb-tx); color: var(--nb-tx); text-decoration: none; padding: 0 20px !important; }
 .VPHero .actions .action:nth-child(3) .VPButton.alt:hover { background: var(--nb-bg3); color: var(--nb-tx); }
-.VPFeature .icon { background: #4f00a8 !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+.VPFeature .icon { background: #2f3fb8 !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
 .VPFeature .icon svg { color: #fff !important; stroke: #fff; }
 .VPFeature .icon svg[id] path[fill="currentColor"] { fill: #fff; }
-.dark .VPFeature .icon, .VPFeatures .VPFeature .box .icon { background: #4f00a8 !important; background-color: #4f00a8 !important; color: #fff !important; }
+.dark .VPFeature .icon, .VPFeatures .VPFeature .box .icon { background: #2f3fb8 !important; background-color: #2f3fb8 !important; color: #fff !important; }
 .vp-doc h2.why-title { border-top: 0; padding-top: 0; margin-top: 8px; }
 
-/* ===== Desktop: Render docs header, sidebar and home ===== */
-:root { --nb-icon: #7c00ff; }
-.dark { --nb-icon: #4f00a8; }
-:root:not(.dark) { --nb-ac: #6d00e6; }
+/* ===== Desktop: header, sidebar and home ===== */
+:root { --nb-icon: #3d4fe0; }
+.dark { --nb-icon: #2f3fb8; }
+:root:not(.dark) { --nb-ac: #2f3fb8; }
 .VPFeature .icon, .why-icon { background: var(--nb-icon) !important; background-color: var(--nb-icon) !important; }
 
 @media (min-width: 768px) {
@@ -240,14 +240,10 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
   .VPSidebarItem .link.is-active .text, .VPSidebarItem.is-active > .item .text { color: var(--nb-ac) !important; font-weight: 600 !important; }
 }
 
-/* home hero: huge title, faint grid motif on the right like Render's "Ship your first app" panel */
+/* home hero: large title on desktop */
 @media (min-width: 960px) {
   .VPHero .name, .VPHero .text { font-size: 4rem; }
   .VPHero .main { max-width: 760px; }
-  .VPHero .container { position: relative; }
-  .VPHero .container::after { content: ""; position: absolute; right: 24px; top: 24px; width: 440px; height: 330px; pointer-events: none; opacity: .7;
-    background-image: linear-gradient(var(--nb-bd) 1px, transparent 1px), linear-gradient(90deg, var(--nb-bd) 1px, transparent 1px); background-size: 73px 73px; background-position: right bottom;
-    -webkit-mask-image: linear-gradient(to top left, #000 30%, transparent 75%); mask-image: linear-gradient(to top left, #000 30%, transparent 75%); }
 }
 .VPHero .VPButton.brand { background: var(--nb-btn) !important; }
 
