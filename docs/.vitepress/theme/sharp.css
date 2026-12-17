@@ -340,3 +340,13 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
   .vp-doc div[class*="language-"].line-numbers-mode { padding-left: 40px; }
   .vp-doc [class*="language-"] .line-numbers-wrapper { width: 40px; font-size: 13px; }
 }
+
+/* ===== 3. Sidebar: highlight spans the whole row (including the arrow) ===== */
+.VPSidebarItem .item { display: flex; align-items: center; }
+.VPSidebarItem .item .indicator { display: none !important; }
+.VPSidebarItem.is-active > .item { background: var(--nb-callout); box-shadow: inset 3px 0 0 var(--nb-sig); }
+.VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: transparent !important; box-shadow: none !important; }
+.VPSidebarItem > .item > .link { flex: 1 1 auto; min-width: 0; }
+.VPSidebarItem .item .caret { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; align-self: center; }
+.VPSidebarItem .item:hover { background: var(--nb-bg2); }
+.VPSidebarItem.is-active > .item:hover { background: var(--nb-callout); }
