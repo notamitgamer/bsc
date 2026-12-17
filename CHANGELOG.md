@@ -1,15 +1,37 @@
 # Changelog
 
-> Last build: 
+> Last build: December 17, 2026 at 08:40 UTC
 
 ## Latest Build
 
-- **Build ID** — `7ca090bc5e46349abec03b8b9834beb44c3a2bca`
+- **Build ID** — `69feb7b4622c21c059a7a308c1d047877abf6a62`
 - **Triggered by** — [@notamitgamer](https://github.com/notamitgamer)
-- **Branch** — `ui/render-docs-look`
-- **Build time** — 
+- **Branch** — `main`
+- **Build time** — December 17, 2026 at 08:40 UTC
 
 ## Recent Commits
+
+### [`69feb7b`](https://github.com/notamitgamer/bsc/commit/69feb7b4622c21c059a7a308c1d047877abf6a62) Merge pull request #170 from notamitgamer/ui/render-docs-look
+
+**Amit Dutta** committed on Dec 17, 2026 08:40 UTC
+
+
+---
+
+### [`2e26c1b`](https://github.com/notamitgamer/bsc/commit/2e26c1b414caea1caf608773eb2d9c9215d65fd0) chore: update changelog [skip ci]
+
+**bot-for-notamitgamer[bot]** committed on Dec 17, 2026 08:38 UTC · +58 / -40 lines · 1 file changed
+
+<details>
+<summary>Show 1 changed file</summary>
+
+| File | Change | Lines |
+| --- | --- | --- |
+| `CHANGELOG.md` | Modified | +58 -40 |
+</details>
+
+
+---
 
 ### [`7ca090b`](https://github.com/notamitgamer/bsc/commit/7ca090bc5e46349abec03b8b9834beb44c3a2bca) docs: remove orange block after hero title
 
@@ -132,36 +154,6 @@
 | File | Change | Lines |
 | --- | --- | --- |
 | `docs/.vitepress/theme/components/DocFooterExtra.vue` | Modified | +1 -2 |
-</details>
-
-
----
-
-### [`df23d71`](https://github.com/notamitgamer/bsc/commit/df23d71862caeaf50c02d616647d629de5feaaf3) chore: update changelog [skip ci]
-
-**bot-for-notamitgamer[bot]** committed on Dec 14, 2026 07:57 UTC · +33 / -25 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `CHANGELOG.md` | Modified | +33 -25 |
-</details>
-
-
----
-
-### [`710ed81`](https://github.com/notamitgamer/bsc/commit/710ed817169319e3623a8dd066abcb4cae4f8e73) Update footer-line.svg with new SVG design
-
-**Amit Dutta** committed on Dec 14, 2026 07:56 UTC · +1 / -17 lines · 1 file changed
-
-<details>
-<summary>Show 1 changed file</summary>
-
-| File | Change | Lines |
-| --- | --- | --- |
-| `docs/public/footer-line.svg` | Modified | +1 -17 |
 </details>
 
 
