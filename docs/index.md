@@ -17,9 +17,9 @@ hero:
       text: Browse all semesters
       link: .#roadmap-progress
   image: 
-    light: /logo_light.svg
-    dark: /logo_dark.svg
-    alt: logo
+    light: /hero_light.svg
+    dark: /hero_dark.svg
+    alt: Code window, search box, logic gate and semester progress
 
 roadmap:
   - { sem: 1, status: archived, focus: ["C Programming", "R"] }
