@@ -1,6 +1,6 @@
 <template>
   <footer class="bsc-footer" :class="{ 'is-home': isHome }">
-    <center><img src="https://raw.cdn.amit.is-a.dev/assets/signature.svg"></center>
+    <center><img src="https://raw.cdn.amit.is-a.dev/assets/signature.svg" alt="Signature"></center>
 
     <nav class="bsc-footer-links" aria-label="Footer">
       <a href="https://github.com/notamitgamer/bsc/issues/new/choose" target="_blank" rel="noopener noreferrer">Suggest an edit</a>

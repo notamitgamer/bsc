@@ -7,7 +7,7 @@
 :root {
   --nb-bg: #ffffff; --nb-bg2: #f7f7f8; --nb-bg3: #ececef; --nb-bd: #dcdce1;
   --nb-tx: #0c0c0d; --nb-mu: #5b5b66; --nb-ac: #2f3fb8; --nb-on: #ffffff;
-  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #9a6700; --nb-purple: #2f3fb8;
+  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #7a4f00; --nb-purple: #2f3fb8;
   --nb-btn: #0c0c0d; --nb-btn-tx: #ffffff; --nb-callout: #eaedff;
 }
 .dark {
@@ -350,3 +350,19 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 .VPSidebarItem .item .caret { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; align-self: center; }
 .VPSidebarItem .item:hover { background: var(--nb-bg2); }
 .VPSidebarItem.is-active > .item:hover { background: var(--nb-callout); }
+
+/* ===== 4. Accessibility ===== */
+/* visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--nb-ac); outline-offset: 2px; border-radius: 0;
+}
+.VPSidebarItem .item:focus-within, .VPSidebarItem a:focus-visible { outline-offset: -2px; }
+.sponsor-wrapper .sponsor-button:focus-visible, .VPButton:focus-visible { outline-color: var(--nb-sig); }
+/* people who ask their system for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+/* comfortable touch targets in the mobile header */
+@media (max-width: 767px) { .VPNavBar .VPNavBarHamburger, .VPNavBar .VPNavBarSearchButton, .VPNavBar .VPNavBarAskAiButton { min-height: 56px; } }
+/* mobile menu screen: square like the rest */
+.VPNavScreenAppearance, .VPNavScreenMenuGroup, .VPNavScreen .VPSocialLink { border-radius: 0 !important; }
