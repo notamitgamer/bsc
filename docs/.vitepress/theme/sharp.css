@@ -240,7 +240,7 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
   .VPSidebarItem .link, .VPSidebarItem .item .text { font-size: 14px; }
   .VPSidebarItem.level-1 .link, .VPSidebarItem.level-2 .link { padding: 6px 16px; }
   .VPSidebarItem .link { border-radius: 0 !important; }
-  .VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: var(--nb-callout); box-shadow: inset 3px 0 0 var(--nb-icon) !important; }
+  .VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: var(--nb-callout); }
   .VPSidebarItem .link.is-active .text, .VPSidebarItem.is-active > .item .text { color: var(--nb-ac) !important; font-weight: 600 !important; }
 }
 
@@ -261,7 +261,6 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 .vp-doc h2::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 3px; background: var(--nb-sig); }
 .vp-doc h2.why-title::before, .vp-doc h2[id="frequently-asked-questions"]::before { display: none; }
 /* active sidebar bar, link hover and selection pick up the same orange */
-.VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { box-shadow: inset 3px 0 0 var(--nb-sig) !important; }
 .vp-doc a:hover { text-decoration-color: var(--nb-sig); }
 .VPFeature:hover, .why-card:hover { box-shadow: inset 0 -3px 0 var(--nb-sig) !important; }
 
@@ -344,7 +343,7 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 /* ===== 3. Sidebar: highlight spans the whole row (including the arrow) ===== */
 .VPSidebarItem .item { display: flex; align-items: center; }
 .VPSidebarItem .item .indicator { display: none !important; }
-.VPSidebarItem.is-active > .item { background: var(--nb-callout); box-shadow: inset 3px 0 0 var(--nb-sig); }
+.VPSidebarItem.is-active > .item { background: var(--nb-callout); }
 .VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: transparent !important; box-shadow: none !important; }
 .VPSidebarItem > .item > .link { flex: 1 1 auto; min-width: 0; }
 .VPSidebarItem .item .caret { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; align-self: center; }
