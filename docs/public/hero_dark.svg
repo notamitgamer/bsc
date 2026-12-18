@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none" role="img" aria-label="Minimal illustration of a code card">
-<rect x="96" y="76" width="240" height="160" fill="#3d4fe0"/>
-<rect x="64" y="44" width="240" height="160" fill="#0b0b0c" stroke="#ffffff" stroke-width="1.5"/>
-<path d="M64 76H304" stroke="#2a2a2f" stroke-width="1.5"/>
-<rect x="80" y="56" width="8" height="8" fill="#fab387"/>
-<rect x="84" y="100" width="72" height="8" fill="#3d4fe0"/>
-<rect x="100" y="124" width="132" height="8" fill="#2a2a2f"/>
-<rect x="100" y="148" width="96" height="8" fill="#2a2a2f"/>
-<rect x="84" y="172" width="48" height="8" fill="#6f6f7a"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" fill="none" role="img" aria-label="Outline illustration of a code card over a fading grid">
+<defs>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="400" y1="300" x2="70" y2="30"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="400" height="300" fill="url(#f)"/></mask>
+</defs>
+<path d="M16 0V300 M48 0V300 M80 0V300 M112 0V300 M144 0V300 M176 0V300 M208 0V300 M240 0V300 M272 0V300 M304 0V300 M336 0V300 M368 0V300 M400 0V300 M0 12H400 M0 44H400 M0 76H400 M0 108H400 M0 140H400 M0 172H400 M0 204H400 M0 236H400 M0 268H400 M0 300H400" stroke="#3a3a42" stroke-width="1" mask="url(#m)"/>
+<rect x="104" y="84" width="220" height="140" fill="#0b0b0c" stroke="#6b7bff" stroke-width="1.5"/>
+<rect x="72" y="52" width="220" height="140" fill="#0b0b0c" stroke="#ffffff" stroke-width="1.5"/>
+<path d="M72 80H292" stroke="#ffffff" stroke-width="1.5"/>
+<rect x="86.75" y="62.75" width="6.5" height="6.5" stroke="#fab387" stroke-width="1.5"/>
+<path d="M88 104H144" stroke="#6b7bff" stroke-width="2"/>
+<path d="M104 126H212M104 148H172" stroke="#6f6f7a" stroke-width="2"/>
+<path d="M88 170H124" stroke="#6f6f7a" stroke-width="2"/>
 </svg>
