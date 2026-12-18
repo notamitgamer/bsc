@@ -124,15 +124,15 @@
 @media (max-width: 767px) {
   :root { --vp-nav-height: 113px; }
   .VPNavBar .wrapper { padding: 0 !important; }
-  .VPNavBar .container { display: flex !important; flex-wrap: wrap; max-width: none !important; padding: 0 !important; align-items: stretch; }
+  .VPNavBar > .wrapper > .container { display: flex !important; flex-wrap: wrap; max-width: none !important; padding: 0 !important; align-items: stretch; }
   .VPNavBar .content, .VPNavBar .content-body, .VPNavBar .VPNavBarSearch { display: contents !important; }
-  .VPNavBar .container > .title { order: 1; position: static !important; width: auto !important; flex: 1 1 auto; height: 56px !important; padding: 0 0 0 16px !important; border: 0 !important; background: transparent !important; }
-  .VPNavBar .container > .title .title, .VPNavBarTitle .title { height: 56px; padding: 0 !important; border: 0 !important; font-size: 20px; }
+  .VPNavBar > .wrapper > .container > .title { order: 1; position: static !important; width: auto !important; flex: 1 1 auto; height: 56px !important; padding: 0 0 0 16px !important; border: 0 !important; background: transparent !important; }
+  .VPNavBar > .wrapper > .container > .title .title, .VPNavBarTitle .title { height: 56px; padding: 0 !important; border: 0 !important; font-size: 20px; }
   .VPNavBar .sponsor-wrapper { order: 2; display: flex; align-items: center; height: 56px; padding-right: 16px; }
   .sponsor-wrapper svg { display: none !important; }
   .sponsor-wrapper .sponsor-button { background: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; border: 1px solid var(--nb-btn) !important; border-radius: 0 !important; box-shadow: none !important; padding: 7px 14px !important; font-size: 14px; font-weight: 400; }
   .sponsor-wrapper .sponsor-button span { color: inherit !important; }
-  .VPNavBar .container::after { content: ""; order: 3; flex: 0 0 100%; height: 1px; background: var(--nb-bd); }
+  .VPNavBar > .wrapper > .container::after { content: ""; order: 3; flex: 0 0 100%; height: 1px; background: var(--nb-bd); }
   .VPNavBar .VPNavBarHamburger { order: 4; display: flex !important; width: 56px; height: 56px; border-right: 1px solid var(--nb-bd); align-items: center; justify-content: center; }
   .VPNavBar .VPNavBarSearchButton { order: 5; flex: 1 1 0; min-width: 0; height: 56px; display: flex !important; align-items: center; gap: 12px; padding: 0 16px; margin: 0; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
   .VPNavBar .VPNavBarSearchButton .text { display: inline !important; font-size: 15px; color: var(--nb-mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -205,11 +205,11 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 @media (min-width: 768px) {
   :root { --vp-nav-height: 60px; --vp-sidebar-width: 280px; }
   .VPNavBar .wrapper { padding: 0 !important; }
-  .VPNavBar .container, .VPNavBar.has-sidebar .container { display: flex !important; align-items: center; max-width: none !important; padding: 0 24px !important; height: 60px; }
+  .VPNavBar > .wrapper > .container, .VPNavBar.has-sidebar > .wrapper > .container { display: flex !important; align-items: center; max-width: none !important; padding: 0 24px !important; height: 60px; }
   /* keep .content / .content-body as real boxes: VitePress measures them to decide which links fit */
   .VPNavBar .content, .VPNavBar.has-sidebar .content { display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; padding: 0 !important; }
   .VPNavBar .content-body { display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; height: 60px; }
-  .VPNavBar .container > .title, .VPNavBar.has-sidebar .container > .title { position: static !important; width: auto !important; padding: 0 24px 0 0 !important; height: 60px; border: 0 !important; background: transparent !important; }
+  .VPNavBar > .wrapper > .container > .title, .VPNavBar.has-sidebar > .wrapper > .container > .title { position: static !important; width: auto !important; padding: 0 24px 0 0 !important; height: 60px; border: 0 !important; background: transparent !important; }
   .VPNavBar .VPNavBarMenu { order: 1; flex: 0 1 auto !important; justify-content: flex-start !important; }
   .VPNavBar .VPNavBarSearch { order: 2; display: flex !important; align-items: center; gap: 8px; margin: 0 auto; padding: 0 !important; }
   .VPNavBar .VPNavBarSearchButton { flex: 0 1 280px; width: 280px; height: 36px; display: flex !important; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
