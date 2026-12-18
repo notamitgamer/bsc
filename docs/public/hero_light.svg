@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" fill="none" role="img" aria-label="Grid fading from the bottom-right corner">
+<defs>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="600" y1="450" x2="90" y2="40"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m"><rect width="600" height="450" fill="url(#f)"/></mask>
+</defs>
+<path d="M599.25 0V450 M524.25 0V450 M449.25 0V450 M374.25 0V450 M299.25 0V450 M224.25 0V450 M149.25 0V450 M74.25 0V450 M-0.75 0V450 M0 449.25H600 M0 374.25H600 M0 299.25H600 M0 224.25H600 M0 149.25H600 M0 74.25H600 M0 -0.75H600" stroke="#b4b4be" stroke-width="1.5" mask="url(#m)"/>
+</svg>
