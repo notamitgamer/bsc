@@ -404,8 +404,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 /* ===== Home: hero illustration fills the right side on desktop ===== */
 @media (min-width: 960px) {
   .VPHero.has-image .container { max-width: 1152px; flex-direction: row !important; align-items: center; justify-content: space-between; gap: 32px; }
-  .VPHero.has-image .main { flex: 1 1 52%; max-width: 560px !important; }
-  .VPHero.has-image .image { display: block !important; order: 2; flex: 1 1 44%; max-width: 480px; margin: 0 !important; padding: 0; }
+  .VPHero.has-image .main { flex: 1 1 48%; max-width: 560px !important; }
+  .VPHero.has-image .image { display: block !important; order: 2; flex: 1 1 52%; max-width: 600px; margin: 0 !important; padding: 0; }
   .VPHero.has-image .image-container { width: 100%; height: auto !important; transform: none !important; }
   .VPHero.has-image .image-bg { display: none !important; }
   .VPHero.has-image .image-src { position: static !important; transform: none !important; width: 100% !important; max-width: 100% !important; max-height: none !important; height: auto; }
