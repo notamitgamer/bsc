@@ -7,7 +7,7 @@
 :root {
   --nb-bg: #ffffff; --nb-bg2: #f7f7f8; --nb-bg3: #ececef; --nb-bd: #dcdce1;
   --nb-tx: #0c0c0d; --nb-mu: #5b5b66; --nb-ac: #2f3fb8; --nb-on: #ffffff;
-  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #9a6700; --nb-purple: #2f3fb8;
+  --nb-ok: #0a7d5a; --nb-bad: #cf222e; --nb-warn: #7a4f00; --nb-purple: #2f3fb8;
   --nb-btn: #0c0c0d; --nb-btn-tx: #ffffff; --nb-callout: #eaedff;
 }
 .dark {
@@ -124,15 +124,15 @@
 @media (max-width: 767px) {
   :root { --vp-nav-height: 113px; }
   .VPNavBar .wrapper { padding: 0 !important; }
-  .VPNavBar .container { display: flex !important; flex-wrap: wrap; max-width: none !important; padding: 0 !important; align-items: stretch; }
+  .VPNavBar > .wrapper > .container { display: flex !important; flex-wrap: wrap; max-width: none !important; padding: 0 !important; align-items: stretch; }
   .VPNavBar .content, .VPNavBar .content-body, .VPNavBar .VPNavBarSearch { display: contents !important; }
-  .VPNavBar .container > .title { order: 1; position: static !important; width: auto !important; flex: 1 1 auto; height: 56px !important; padding: 0 0 0 16px !important; border: 0 !important; background: transparent !important; }
-  .VPNavBar .container > .title .title, .VPNavBarTitle .title { height: 56px; padding: 0 !important; border: 0 !important; font-size: 20px; }
+  .VPNavBar > .wrapper > .container > .title { order: 1; position: static !important; width: auto !important; flex: 1 1 auto; height: 56px !important; padding: 0 0 0 16px !important; border: 0 !important; background: transparent !important; }
+  .VPNavBar > .wrapper > .container > .title .title, .VPNavBarTitle .title { height: 56px; padding: 0 !important; border: 0 !important; font-size: 20px; }
   .VPNavBar .sponsor-wrapper { order: 2; display: flex; align-items: center; height: 56px; padding-right: 16px; }
   .sponsor-wrapper svg { display: none !important; }
   .sponsor-wrapper .sponsor-button { background: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; border: 1px solid var(--nb-btn) !important; border-radius: 0 !important; box-shadow: none !important; padding: 7px 14px !important; font-size: 14px; font-weight: 400; }
   .sponsor-wrapper .sponsor-button span { color: inherit !important; }
-  .VPNavBar .container::after { content: ""; order: 3; flex: 0 0 100%; height: 1px; background: var(--nb-bd); }
+  .VPNavBar > .wrapper > .container::after { content: ""; order: 3; flex: 0 0 100%; height: 1px; background: var(--nb-bd); }
   .VPNavBar .VPNavBarHamburger { order: 4; display: flex !important; width: 56px; height: 56px; border-right: 1px solid var(--nb-bd); align-items: center; justify-content: center; }
   .VPNavBar .VPNavBarSearchButton { order: 5; flex: 1 1 0; min-width: 0; height: 56px; display: flex !important; align-items: center; gap: 12px; padding: 0 16px; margin: 0; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
   .VPNavBar .VPNavBarSearchButton .text { display: inline !important; font-size: 15px; color: var(--nb-mu); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -205,22 +205,26 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 @media (min-width: 768px) {
   :root { --vp-nav-height: 60px; --vp-sidebar-width: 280px; }
   .VPNavBar .wrapper { padding: 0 !important; }
-  .VPNavBar .container, .VPNavBar.has-sidebar .container { display: flex !important; align-items: center; max-width: none !important; padding: 0 24px !important; height: 60px; }
-  .VPNavBar .content, .VPNavBar .content-body, .VPNavBar .VPNavBarSearch, .VPNavBar.has-sidebar .content { display: contents !important; padding: 0 !important; }
-  .VPNavBar .container > .title, .VPNavBar.has-sidebar .container > .title { order: 1; position: static !important; width: auto !important; padding: 0 24px 0 0 !important; height: 60px; border: 0 !important; background: transparent !important; }
-  .VPNavBar .VPNavBarMenu { order: 2; display: flex !important; }
-  .VPNavBar .VPNavBarSearchButton { order: 3; flex: 0 1 400px; margin: 0 8px 0 auto; height: 36px; display: flex !important; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
+  .VPNavBar > .wrapper > .container, .VPNavBar.has-sidebar > .wrapper > .container { display: flex !important; align-items: center; max-width: none !important; padding: 0 24px !important; height: 60px; }
+  /* keep .content / .content-body as real boxes: VitePress measures them to decide which links fit */
+  .VPNavBar .content, .VPNavBar.has-sidebar .content { display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; padding: 0 !important; }
+  .VPNavBar .content-body { display: flex !important; flex: 1 1 auto; min-width: 0; align-items: center; height: 60px; }
+  .VPNavBar > .wrapper > .container > .title, .VPNavBar.has-sidebar > .wrapper > .container > .title { position: static !important; width: auto !important; padding: 0 24px 0 0 !important; height: 60px; border: 0 !important; background: transparent !important; }
+  .VPNavBar .VPNavBarMenu { order: 1; flex: 0 1 auto !important; justify-content: flex-start !important; }
+  .VPNavBar .VPNavBarSearch { order: 2; display: flex !important; align-items: center; gap: 8px; margin: 0 auto; padding: 0 !important; }
+  .VPNavBar .VPNavBarSearchButton { flex: 0 1 280px; width: 280px; height: 36px; display: flex !important; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-mu) !important; }
   .VPNavBar .VPNavBarSearchButton .text { display: inline !important; font-size: 14px; color: var(--nb-mu); }
   .VPNavBar .VPNavBarSearchButton .keys { display: none !important; }
-  .VPNavBar .VPNavBarAskAiButton { order: 4; height: 36px; width: auto; display: flex !important; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-tx); }
+  .VPNavBar .VPNavBarAskAiButton { height: 36px; width: auto; display: flex !important; align-items: center; gap: 8px; padding: 0 12px; border: 1px solid var(--nb-bd) !important; border-radius: 0 !important; background: transparent !important; color: var(--nb-tx); }
   .VPNavBar .VPNavBarAskAiButton::after { content: "Ask AI"; font-size: 14px; }
-  .VPNavBar .VPNavBarAppearance { order: 5; margin-left: auto; display: flex !important; }
-  .VPNavBar .VPNavBarSocialLinks { order: 6; display: flex !important; }
-  .VPNavBar .sponsor-wrapper { order: 7; margin-left: 12px; display: flex; align-items: center; }
+  .VPNavBar .VPNavBarAppearance { order: 3; display: flex !important; }
+  .VPNavBar .VPNavBarSocialLinks { order: 4; display: flex !important; }
+  .VPNavBar .VPNavBarExtra { order: 5; display: flex !important; }
+  .VPNavBar .sponsor-wrapper { order: 6; margin-left: 12px; display: flex; align-items: center; }
   .sponsor-wrapper svg { display: none !important; }
   .sponsor-wrapper .sponsor-button { background: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; border: 1px solid var(--nb-btn) !important; border-radius: 0 !important; box-shadow: none !important; padding: 7px 12px !important; font-size: 14px; font-weight: 500; }
   .sponsor-wrapper .sponsor-button span { color: inherit !important; }
-  .VPNavBar .VPNavBarMenuLink, .VPNavBar .VPNavBarMenuGroup .button { font-size: 14px; font-weight: 500; color: var(--nb-tx) !important; padding: 0 12px; }
+  .VPNavBar .VPNavMenuLink, .VPNavBar .VPNavMenuGroup .button { font-size: 14px; font-weight: 500; color: var(--nb-tx) !important; padding: 0 12px; }
   .VPNavBar .VPNavBarHamburger { display: none !important; }
   .VPNavBar .divider-line { background: var(--nb-bd) !important; }
 }
@@ -236,7 +240,7 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
   .VPSidebarItem .link, .VPSidebarItem .item .text { font-size: 14px; }
   .VPSidebarItem.level-1 .link, .VPSidebarItem.level-2 .link { padding: 6px 16px; }
   .VPSidebarItem .link { border-radius: 0 !important; }
-  .VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: var(--nb-callout); box-shadow: inset 3px 0 0 var(--nb-icon) !important; }
+  .VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: var(--nb-callout); }
   .VPSidebarItem .link.is-active .text, .VPSidebarItem.is-active > .item .text { color: var(--nb-ac) !important; font-weight: 600 !important; }
 }
 
@@ -247,7 +251,6 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 }
 .VPHero .VPButton.brand { background: var(--nb-btn) !important; }
 
-@media (min-width: 768px) { .VPNavBar .VPNavBarExtra { display: none !important; } }
 .dark .VPFeature .icon, .VPFeatures .VPFeature .box .icon, .why-icon { background: var(--nb-icon) !important; background-color: var(--nb-icon) !important; }
 
 /* ===== Signature: the logo's orange, used as this site's own accent ===== */
@@ -258,6 +261,118 @@ footer.simple-footer .footer-link { color: var(--nb-tx); text-decoration: underl
 .vp-doc h2::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 3px; background: var(--nb-sig); }
 .vp-doc h2.why-title::before, .vp-doc h2[id="frequently-asked-questions"]::before { display: none; }
 /* active sidebar bar, link hover and selection pick up the same orange */
-.VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { box-shadow: inset 3px 0 0 var(--nb-sig) !important; }
 .vp-doc a:hover { text-decoration-color: var(--nb-sig); }
 .VPFeature:hover, .why-card:hover { box-shadow: inset 0 -3px 0 var(--nb-sig) !important; }
+
+/* inline SVG icons that replace former text glyphs (tick, arrow) */
+.rm-chip { display: inline-flex; align-items: center; gap: 5px; }
+.rm-chip .rm-ico { flex: none; }
+.bsc-sidebar-tags-more { display: inline-flex; align-items: center; gap: 6px; }
+.bsc-sidebar-tags-more .more-ico { flex: none; }
+
+/* desktop "..." overflow button: square, with equal space either side */
+@media (min-width: 768px) {
+  .VPNavBar .VPNavBarSearch { margin: 0 8px 0 auto !important; }
+  .VPNavBar .VPNavBarExtra { margin: 0 !important; padding: 0 !important; }
+  .VPNavBar .VPNavBarExtra .VPFlyout .button, .VPNavBar .VPNavBarExtra .button { width: 36px; height: 36px; padding: 0 !important; display: flex; align-items: center; justify-content: center; }
+  .VPNavBar .sponsor-wrapper { margin-left: 8px !important; }
+}
+
+/* ===== 1. Search popup (Algolia DocSearch) and Ask AI side panel ===== */
+:root, .dark {
+  --docsearch-primary-color: var(--nb-ac);
+  --docsearch-text-color: var(--nb-tx);
+  --docsearch-muted-color: var(--nb-mu);
+  --docsearch-container-background: rgba(0, 0, 0, .55);
+  --docsearch-modal-background: var(--nb-bg);
+  --docsearch-modal-shadow: none;
+  --docsearch-searchbox-background: var(--nb-bg);
+  --docsearch-searchbox-focus-background: var(--nb-bg);
+  --docsearch-searchbox-shadow: none;
+  --docsearch-hit-background: var(--nb-bg);
+  --docsearch-hit-color: var(--nb-tx);
+  --docsearch-hit-shadow: none;
+  --docsearch-hit-active-color: var(--nb-ac);
+  --docsearch-highlight-color: var(--nb-ac);
+  --docsearch-footer-background: var(--nb-bg2);
+  --docsearch-footer-shadow: none;
+  --docsearch-key-gradient: var(--nb-bg3);
+  --docsearch-key-shadow: none;
+}
+.DocSearch-Modal, .DocSearch-Sidepanel, .DocSearch-SearchBar, .DocSearch-Form, .DocSearch-Footer,
+.DocSearch-Hit a, .DocSearch-Hit-source, .DocSearch-Commands-Key, .DocSearch-Escape-Key, .DocSearch-Button,
+.DocSearch-Sidepanel-Prompt, .DocSearch-Sidepanel-Prompt--textarea, .DocSearch-Sidepanel-Prompt--submit { border-radius: 0 !important; }
+.DocSearch-Modal { border: 1px solid var(--nb-bd); box-shadow: 0 24px 60px rgba(0, 0, 0, .35) !important; }
+.DocSearch-SearchBar { border-bottom: 1px solid var(--nb-bd); padding: 0; }
+.DocSearch-Form { border: 0; height: 56px; box-shadow: none !important; }
+.DocSearch-Input { font-size: 16px; color: var(--nb-tx); }
+.DocSearch-Input::placeholder { color: var(--nb-mu); }
+.DocSearch-Hit-source { background: var(--nb-bg); color: var(--nb-mu); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-top: 1px solid var(--nb-bd); padding: 10px 12px; }
+.DocSearch-Hit a { background: transparent; border: 1px solid transparent; box-shadow: none; }
+.DocSearch-Hit[aria-selected="true"] a { background: var(--nb-callout); border-color: var(--nb-ac); }
+.DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-title, .DocSearch-Hit[aria-selected="true"] .DocSearch-Hit-path { color: var(--nb-ac); }
+.DocSearch-Hit-action-button:hover { background: transparent; }
+.DocSearch-Footer { border-top: 1px solid var(--nb-bd); }
+.DocSearch-Commands-Key, .DocSearch-Escape-Key { border: 1px solid var(--nb-bd); box-shadow: none; }
+.DocSearch-Sidepanel { border-left: 1px solid var(--nb-bd); background: var(--nb-bg); box-shadow: none !important; }
+.DocSearch-Sidepanel-Header { border-bottom: 1px solid var(--nb-bd); }
+.DocSearch-Sidepanel-Prompt--textarea { border: 1px solid var(--nb-bd); background: transparent; color: var(--nb-tx); }
+.DocSearch-Sidepanel-Prompt--textarea:focus { border-color: var(--nb-ac); outline: 0; }
+.DocSearch-Sidepanel-Prompt--submit { background: var(--nb-btn); color: var(--nb-btn-tx); }
+@media (max-width: 640px) { .DocSearch-Modal { border-left: 0; border-right: 0; } }
+
+/* ===== 2. Code blocks: header strip with language label + always-visible copy button ===== */
+.vp-doc div[class*="language-"] { padding-top: 32px; margin: 20px 0; }
+.vp-doc div[class*="language-"]::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 32px; background: var(--nb-bg3); border-bottom: 1px solid var(--nb-bd); z-index: 1; }
+.vp-doc div[class*="language-"] > span.lang { top: 0; right: auto; left: 0; height: 32px; display: flex; align-items: center; padding: 0 14px; z-index: 3; opacity: 1 !important; font-family: var(--vp-font-family-mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--nb-mu); transition: none; background: transparent !important; border-radius: 0 !important; }
+.vp-doc div[class*="language-"] > button.copy { top: 0; right: 0; width: 32px; height: 32px; margin: 0; border: 0; border-left: 1px solid var(--nb-bd); border-radius: 0; background-color: transparent; background-size: 16px; background-position: center; z-index: 4; opacity: 1 !important; display: block; }
+.vp-doc div[class*="language-"] > button.copy:hover { background-color: var(--nb-bg2); }
+.vp-doc div[class*="language-"] > button.copy:focus-visible { outline: 2px solid var(--nb-ac); outline-offset: -2px; }
+.vp-doc div[class*="language-"] > button.copy.copied { background-color: var(--nb-callout); }
+.vp-doc div[class*="language-"] > button.copy.copied::before { display: none; }
+.vp-doc div[class*="language-"] .line-numbers-wrapper { top: 32px; padding-top: 14px; line-height: var(--vp-code-line-height); }
+.vp-doc div[class*="language-"] pre { margin: 0; padding: 14px 0; }
+@media (max-width: 640px) {
+  .vp-doc div[class*="language-"] { margin: 16px -24px; border-left: 0; border-right: 0; }
+  .vp-doc { --vp-code-line-height: 1.6; }
+  .vp-doc [class*="language-"] code { font-size: 13px; }
+  .vp-doc div[class*="language-"].line-numbers-mode { padding-left: 40px; }
+  .vp-doc [class*="language-"] .line-numbers-wrapper { width: 40px; font-size: 13px; }
+}
+
+/* ===== 3. Sidebar: highlight spans the whole row (including the arrow) ===== */
+.VPSidebarItem .item { display: flex; align-items: center; }
+.VPSidebarItem .item .indicator { display: none !important; }
+.VPSidebarItem.is-active > .item { background: var(--nb-callout); }
+.VPSidebarItem .link.is-active, .VPSidebarItem.is-active > .item > .link { background: transparent !important; box-shadow: none !important; }
+.VPSidebarItem > .item > .link { flex: 1 1 auto; min-width: 0; }
+.VPSidebarItem .item .caret { flex: none; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; align-self: center; }
+.VPSidebarItem .item:hover { background: var(--nb-bg2); }
+.VPSidebarItem.is-active > .item:hover { background: var(--nb-callout); }
+
+/* ===== 4. Accessibility ===== */
+/* visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--nb-ac); outline-offset: 2px; border-radius: 0;
+}
+.VPSidebarItem .item:focus-within, .VPSidebarItem a:focus-visible { outline-offset: -2px; }
+.sponsor-wrapper .sponsor-button:focus-visible, .VPButton:focus-visible { outline-color: var(--nb-sig); }
+/* people who ask their system for less motion get none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+/* comfortable touch targets in the mobile header */
+@media (max-width: 767px) { .VPNavBar .VPNavBarHamburger, .VPNavBar .VPNavBarSearchButton, .VPNavBar .VPNavBarAskAiButton { min-height: 56px; } }
+/* mobile menu screen: square like the rest */
+.VPNavScreenAppearance, .VPNavScreenMenuGroup, .VPNavScreen .VPSocialLink { border-radius: 0 !important; }
+
+/* ===== 5. Light mode / mobile clean-up ===== */
+.bsc-filter-chip, .bsc-filter-bar *, .sheet, .sheet .btn, .sheet .url-box, .sheet .warning, .sheet .copy-icon-btn { border-radius: 0 !important; }
+.bsc-filter-chip { border-color: var(--nb-bd); background: transparent; color: var(--nb-tx); }
+.bsc-filter-chip:hover { border-color: var(--nb-tx); }
+.bsc-filter-chip-active, .bsc-filter-chip.bsc-filter-chip-active { background: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; border-color: var(--nb-btn) !important; }
+/* mobile menu drawer: breathing room between the edge and the row text */
+@media (max-width: 959px) {
+  .VPSidebar .VPSidebarItem.level-0 > .item { padding-left: 16px !important; }
+  .VPSidebar .VPSidebarItem.level-0 > .item > .link { padding-left: 0 !important; }
+}

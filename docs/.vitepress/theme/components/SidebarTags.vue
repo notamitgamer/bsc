@@ -29,7 +29,7 @@ const hasMore = computed(() => Object.keys(tagsData).length > MAX_SHOWN)
         :href="`/tags#${t.tag}`"
       >{{ humanize(t.tag) }}</a>
     </div>
-    <a v-if="hasMore" class="bsc-sidebar-tags-more" href="/tags">View all tags →</a>
+    <a v-if="hasMore" class="bsc-sidebar-tags-more" href="/tags">View all tags<svg class="more-ico" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4"/></svg></a>
   </div>
 </template>
 

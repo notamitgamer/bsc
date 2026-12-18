@@ -13,6 +13,8 @@ import DocFooterExtra from './components/DocFooterExtra.vue'
 import HomeFooterGate from './components/HomeFooterGate.vue'
 import RoadmapCards from './components/RoadmapCards.vue'
 import SemesterProgress from './components/SemesterProgress.vue'
+import { useSidebarMemory } from './sidebar-memory'
+import { useA11yPatches } from './a11y'
 import './style.css'
 import './sharp.css'
 
@@ -50,6 +52,8 @@ export default {
   },
 
   setup() {
+    useSidebarMemory()
+    useA11yPatches()
     onMounted(() => {
       setTimeout(() => {
         const searchBtn = document.querySelector('.VPNavBarSearchButton');

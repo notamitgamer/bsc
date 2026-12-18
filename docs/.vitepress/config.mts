@@ -14,7 +14,9 @@ const vitePressConfig = {
 
     // PWA manifest + theme color (fixes the white splash flash on install/launch)
     ['link', { rel: 'manifest', href: '/manifest.webmanifest' }],
-    ['meta', { name: 'theme-color', content: '#161616' }],
+    ['meta', { name: 'theme-color', content: '#0b0b0c' }],
+    // keep the browser / PWA system bars (incl. the Android bottom nav bar) in step with the light/dark toggle
+    ['script', {}, `(function(){var D='#0b0b0c',L='#ffffff';function f(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',document.documentElement.classList.contains('dark')?D:L)}f();document.addEventListener('DOMContentLoaded',f);new MutationObserver(f).observe(document.documentElement,{attributes:true,attributeFilter:['class']})})()`],
     ['link', { rel: 'apple-touch-icon', href: '/logo_192.png' }],
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
