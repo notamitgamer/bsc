@@ -366,3 +366,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [role="button"]:fo
 @media (max-width: 767px) { .VPNavBar .VPNavBarHamburger, .VPNavBar .VPNavBarSearchButton, .VPNavBar .VPNavBarAskAiButton { min-height: 56px; } }
 /* mobile menu screen: square like the rest */
 .VPNavScreenAppearance, .VPNavScreenMenuGroup, .VPNavScreen .VPSocialLink { border-radius: 0 !important; }
+
+/* ===== 5. Light mode / mobile clean-up ===== */
+.bsc-filter-chip, .bsc-filter-bar *, .sheet, .sheet .btn, .sheet .url-box, .sheet .warning, .sheet .copy-icon-btn { border-radius: 0 !important; }
+.bsc-filter-chip { border-color: var(--nb-bd); background: transparent; color: var(--nb-tx); }
+.bsc-filter-chip:hover { border-color: var(--nb-tx); }
+.bsc-filter-chip-active, .bsc-filter-chip.bsc-filter-chip-active { background: var(--nb-btn) !important; color: var(--nb-btn-tx) !important; border-color: var(--nb-btn) !important; }
+/* mobile menu drawer: breathing room between the edge and the row text */
+@media (max-width: 959px) {
+  .VPSidebar .VPSidebarItem.level-0 > .item { padding-left: 16px !important; }
+  .VPSidebar .VPSidebarItem.level-0 > .item > .link { padding-left: 0 !important; }
+}
